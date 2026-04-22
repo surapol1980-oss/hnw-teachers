@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบบันทึกข้อมูลนักเรียน – โรงเรียนหนองเต่าวิทยา</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun','TH Sarabun New',sans-serif;background:#f0f3f8;color:#1a1a2e;font-size:15px}
+.topbar{background:#1A3A6B;color:#fff;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;flex-wrap:wrap;gap:8px}
+.topbar h1{font-size:16px;font-weight:700}
+.topbar-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tbtn{font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,0.22)}
+.school-tag{font-size:11px;background:rgba(255,255,255,0.15);padding:4px 10px;border-radius:20px;white-space:nowrap}
+.nav{display:flex;gap:0;background:#fff;border-bottom:1px solid #dde3ee;overflow-x:auto;position:sticky;top:45px;z-index:100}
+.tab{padding:11px 16px;font-size:13px;color:#666;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .15s}
+.tab.active{color:#1A3A6B;border-bottom:3px solid #1A3A6B;font-weight:700}
+.tab:hover{color:#1A3A6B;background:#f5f8ff}
+.tab-count{display:inline-block;background:#e2eaf7;color:#2E6DA4;font-size:10px;border-radius:8px;padding:1px 6px;margin-left:3px}
+.section{display:none;padding:20px}.section.active{display:block}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #dde3ee;border-radius:12px;padding:18px;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:700;color:#1A3A6B;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8edf7;display:flex;align-items:center;gap:8px}
+.mcard{background:#fff;border-radius:10px;padding:14px;text-align:center;border:1px solid #dde3ee}
+.mlabel{font-size:11px;color:#888;margin-bottom:4px}
+.mvalue{font-size:28px;font-weight:700;color:#1A3A6B;line-height:1.1}
+.msub{font-size:11px;color:#aaa;margin-top:2px}
+label{font-size:13px;color:#555;display:block;margin-bottom:4px;margin-top:11px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:13px;padding:8px 11px;border:1px solid #d0d7e3;border-radius:8px;background:#fff;color:#1a1a2e;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2E6DA4;box-shadow:0 0 0 3px rgba(46,109,164,0.1)}
+textarea{resize:vertical;min-height:72px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+@media(max-width:600px){.row,.row3{grid-template-columns:1fr}}
+.btn{padding:8px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit;transition:all .15s;white-space:nowrap}
+.btn-primary{background:#1A3A6B;color:#fff;border:none}.btn-primary:hover{background:#2E6DA4}
+.btn-ghost{background:#fff;border:1px solid #ccc;color:#333}.btn-ghost:hover{background:#f5f5f5}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-danger{background:#fff;border:1px solid #E24B4A;color:#A32D2D;font-size:11px;padding:4px 8px;border-radius:6px;cursor:pointer;font-family:inherit}
+.actions{display:flex;gap:8px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
+.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.bg{background:#EAF3DE;color:#3B6D11}.bb{background:#E6F1FB;color:#185FA5}
+.ba{background:#FAEEDA;color:#854F0B}.br{background:#FCEBEB;color:#A32D2D}.bk{background:#F1EFE8;color:#5F5E5A}
+.twrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;font-weight:700;color:#888;text-align:left;padding:9px 11px;border-bottom:2px solid #eee;white-space:nowrap;background:#fafbff}
+td{padding:8px 11px;border-bottom:1px solid #f0f0f0;color:#333;vertical-align:top}
+tr:hover td{background:#f5f8ff}
+.empty{text-align:center;padding:36px;color:#bbb;font-size:13px}
+.alert{padding:11px 14px;border-radius:8px;font-size:13px;margin-bottom:10px;border-left:4px solid;display:flex;align-items:flex-start;gap:8px}
+.al-r{background:#FCEBEB;color:#A32D2D;border-color:#E24B4A}
+.al-a{background:#FAEEDA;color:#854F0B;border-color:#EF9F27}
+.al-g{background:#EAF3DE;color:#3B6D11;border-color:#639922}
+.al-b{background:#E6F1FB;color:#185FA5;border-color:#2E6DA4}
+.fbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.fbar select,.fbar input{flex:1;min-width:120px}
+.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11px;margin:2px;background:#eef0f4;color:#555}
+.divider{border:none;border-top:1px solid #eee;margin:14px 0}
+.clog{background:#f7f8fb;border-radius:8px;padding:10px 14px;margin-bottom:8px;border:1px solid #eee}
+.cl-date{font-size:11px;color:#aaa;margin-bottom:3px}
+.cl-text{color:#333;line-height:1.5;font-size:13px}
+.bcheck{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.bcheck label{margin:0;display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;background:#f0f2f6;padding:4px 9px;border-radius:6px;border:1px solid #ddd}
+.bcheck label:hover{background:#e8eef8;border-color:#2E6DA4}
+.msg-ok{color:#3B6D11;font-size:12px}.msg-err{color:#A32D2D;font-size:12px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bar-bg{flex:1;height:7px;background:#eee;border-radius:4px;overflow:hidden}
+.bar-fill{height:7px;border-radius:4px}
+/* Timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:#dde3ee}
+.tl-item{position:relative;margin-bottom:14px}
+.tl-dot{position:absolute;left:-23px;top:4px;width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.tl-dot.ok{background:#639922}.tl-dot.warn{background:#EF9F27}.tl-dot.bad{background:#E24B4A}.tl-dot.info{background:#378ADD}
+.tl-date{font-size:11px;color:#aaa;margin-bottom:2px}
+.tl-text{font-size:13px;color:#333;line-height:1.4}
+/* Notification badge */
+.notif-badge{position:absolute;top:-4px;right:-4px;background:#E24B4A;color:#fff;border-radius:8px;font-size:9px;padding:1px 4px;min-width:14px;text-align:center}
+/* Chart canvas */
+canvas{max-width:100%}
+/* Print */
+@media print{.topbar,.nav,.actions,.btn{display:none!important}.section{display:block!important;padding:0}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>ระบบครูที่ปรึกษาออนไลน์ – โรงเรียนหนองเต่าวิทยา</h1>
+  <div class="topbar-right">
+    <button class="tbtn" onclick="exportData()">ส่งออกข้อมูล</button>
+    <label class="tbtn">นำเข้า<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+    <button class="tbtn" onclick="window.print()">พิมพ์</button>
+    <span class="school-tag" id="sync-tag">กำลังเชื่อมต่อ...</span>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="tab active" onclick="switchTab('dashboard')">ภาพรวม</button>
+  <button class="tab" onclick="switchTab('add')">+ บันทึกนักเรียน</button>
+  <button class="tab" onclick="switchTab('list')">รายชื่อ <span class="tab-count" id="count-badge">0</span></button>
+  <button class="tab" onclick="switchTab('timeline')">Timeline</button>
+  <button class="tab" onclick="switchTab('analyze')">วิเคราะห์</button>
+  <button class="tab" onclick="switchTab('contact')">ติดต่อผู้ปกครอง</button>
+  <button class="tab" onclick="switchTab('report')">รายงาน</button>
+  <button class="tab" onclick="switchTab('notify')">แจ้งเตือน <span class="tab-count" id="notif-count" style="background:#FCEBEB;color:#A32D2D">0</span></button>
+  <button class="tab" onclick="switchTab('bip')">แผน BIP</button>
+  <button class="tab" onclick="switchTab('virtue')">คุณธรรม</button>
+  <button class="tab" onclick="switchTab('analytics')">วิเคราะห์เชิงลึก</button>
+  <button class="tab" onclick="switchTab('peer')">Peer Support</button>
+</div>
+
+<!-- ==================== DASHBOARD ==================== -->
+<div class="section active" id="section-dashboard">
+  <div class="grid4">
+    <div class="mcard"><div class="mlabel">นักเรียนทั้งหมด</div><div class="mvalue" id="m-total">0</div><div class="msub">คน</div></div>
+    <div class="mcard"><div class="mlabel">กลุ่มเสี่ยง</div><div class="mvalue" id="m-risk" style="color:#E24B4A">0</div><div class="msub">ต้องติดตาม</div></div>
+    <div class="mcard"><div class="mlabel">คะแนนเฉลี่ย</div><div class="mvalue" id="m-avg">–</div><div class="msub">จาก 100</div></div>
+    <div class="mcard"><div class="mlabel">ติดต่อผู้ปกครอง</div><div class="mvalue" id="m-contact">0</div><div class="msub">ครั้งเดือนนี้</div></div>
+  </div>
+  <div id="alerts-zone"></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">สถานะนักเรียนแยกกลุ่ม</div>
+      <div id="group-chart" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">นักเรียนต้องติดตามเร่งด่วน</div>
+      <div id="urgent-list"><div class="empty">ยังไม่มีข้อมูล</div></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">พฤติกรรมที่พบบ่อยในห้อง</div>
+      <div id="dash-behavior"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">บันทึกล่าสุด</div>
+      <div id="dash-recent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADD / EDIT STUDENT ==================== -->
+<div class="section" id="section-add">
+  <div class="card">
+    <div class="card-title" id="form-title">บันทึกข้อมูลนักเรียน</div>
+    <input type="hidden" id="edit-id">
+
+    <div style="font-weight:700;font-size:13px;color:#1A3A6B;margin-bottom:8px">ข้อมูลทั่วไป</div>
+    <div class="row3">
+      <div><label>ชื่อ-นามสกุล *</label><input id="f-name" placeholder="เช่น นายสมชาย ใจดี"></div>
+      <div><label>เลขประจำตัว</label><input id="f-sid" placeholder="รหัสนักเรียน"></div>
+      <div><label>ชั้น/ห้อง *</label>
+        <select id="f-class"><option value="">-- เลือก --</option>
+          <option>ม.1/1</option><option>ม.1/2</option><option>ม.2/1</option><option>ม.2/2</option>
+          <option>ม.3/1</option><option>ม.3/2</option><option>ม.4/1</option><option>ม.4/2</option>
+          <option>ม.5/1</option><option>ม.5/2</option><option>ม.6/1</option><option>ม.6/2</option>
+        </select>
+      </div>
+    </div>
+    <div class="row3">
+      <div><label>ครูที่ปรึกษา</label><input id="f-teacher" placeholder="ชื่อครูที่ปรึกษา"></div>
+      <div><label>เบอร์โทรผู้ปกครอง</label><input id="f-parent-tel" placeholder="0812345678"></div>
+      <div><label>LINE ID ผู้ปกครอง</label><input id="f-parent-line" placeholder="line_id"></div>
+    </div>
+
+    <hr class="divider">
+    <div style="font-weight:700;font-size:13px;color:#1A3A6B;margin-bottom:8px">ประวัติครอบครัวและสุขภาพ</div>
+    <div class="row3">
+      <div><label>สถานะครอบครัว</label>
+        <select id="f-family">
+          <option value="">ไม่ระบุ</option>
+          <option>ครอบครัวสมบูรณ์</option><option>พ่อแม่แยกกัน</option>
+          <option>อยู่กับพ่อ/แม่คนเดียว</option><option>อยู่กับปู่ย่า/ตายาย</option><option>อยู่คนเดียว</option>
+        </select>
+      </div>
+      <div><label>รายได้ครอบครัว</label>
+        <select id="f-income">
+          <option value="">ไม่ระบุ</option>
+          <option>ต่ำกว่า 3,000 บ./เดือน</option><option>3,000–10,000 บ.</option>
+          <option>10,000–30,000 บ.</option><option>มากกว่า 30,000 บ.</option>
+        </select>
+      </div>
+      <div><label>ความต้องการพิเศษ</label>
+        <select id="f-special">
+          <option value="ไม่มี">ไม่มี</option>
+          <option>LD</option><option>ADHD</option><option>ออทิสติก</option><option>บกพร่องทางการได้ยิน</option>
+          <option>บกพร่องทางสายตา</option><option>อื่นๆ</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label>โรคประจำตัว / ยาที่ใช้</label><input id="f-health" placeholder="เช่น โรคหอบหืด ใช้ยาพ่น"></div>
+      <div><label>ข้อมูลสำคัญอื่นๆ ด้านสุขภาพ</label><input id="f-health2" placeholder="เช่น แพ้อาหาร สัญญาณเตือนพิเศษ"></div>
+    </div>
+
+    <hr class="divider">
+    <div style="font-weight:700;font-size:13px;color:#1A3A6B;margin-bottom:8px">คะแนนพฤติกรรม</div>
+    <div class="row3">
+      <div><label>คะแนนพฤติกรรม (0–100)</label><input type="number" id="f-score" min="0" max="100" value="100"></div>
+      <div><label>การมาเรียน (%)</label><input type="number" id="f-attend" min="0" max="100" value="100"></div>
+      <div><label>กลุ่มนักเรียน</label>
+        <select id="f-group"><option value="ปกติ">ปกติ</option><option value="เฝ้าระวัง">เฝ้าระวัง</option><option value="ต้องช่วยเหลือ">ต้องช่วยเหลือ</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label>มาสาย (ครั้ง)</label><input type="number" id="f-late" min="0" value="0"></div>
+      <div><label>ขาดเรียน (ครั้ง)</label><input type="number" id="f-absent" min="0" value="0"></div>
+    </div>
+
+    <hr class="divider">
+    <div style="font-weight:700;font-size:13px;color:#1A3A6B;margin-bottom:8px">พฤติกรรมที่พบ</div>
+    <div class="bcheck" id="behavior-tags">
+      <label><input type="checkbox" value="แต่งกายผิดระเบียบ"> แต่งกายผิดระเบียบ</label>
+      <label><input type="checkbox" value="ใช้โทรศัพท์"> ใช้โทรศัพท์</label>
+      <label><input type="checkbox" value="ทะเลาะวิวาท"> ทะเลาะวิวาท</label>
+      <label><input type="checkbox" value="ไม่ส่งงาน"> ไม่ส่งงาน</label>
+      <label><input type="checkbox" value="สูบบุหรี่"> สูบบุหรี่</label>
+      <label><input type="checkbox" value="ยาเสพติด"> ยาเสพติด</label>
+      <label><input type="checkbox" value="Bullying"> Bullying</label>
+      <label><input type="checkbox" value="ปัญหาครอบครัว"> ปัญหาครอบครัว</label>
+      <label><input type="checkbox" value="สุขภาพจิต"> สุขภาพจิต</label>
+      <label><input type="checkbox" value="ออกนอกโรงเรียน"> ออกนอกโรงเรียน</label>
+    </div>
+
+    <hr class="divider">
+    <div style="font-weight:700;font-size:13px;color:#1A3A6B;margin-bottom:8px">เป้าหมายและแผนพัฒนา</div>
+    <div><label>เป้าหมายรายบุคคล / แผน IEP</label><textarea id="f-goal" placeholder="เป้าหมายที่ตั้งร่วมกับนักเรียนและผู้ปกครอง เช่น ปรับปรุงการมาเรียนให้ครบ 95% ภายใน 1 เดือน"></textarea></div>
+    <div><label>บันทึกเพิ่มเติม / สถานการณ์ปัจจุบัน</label><textarea id="f-note" placeholder="สถานการณ์ครอบครัว แผนการช่วยเหลือ สิ่งที่ต้องติดตาม ฯลฯ"></textarea></div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="clearForm()">ล้างฟอร์ม</button>
+      <button class="btn btn-primary" onclick="saveStudent()">บันทึกข้อมูล</button>
+    </div>
+    <div id="form-msg" style="text-align:right;margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- ==================== LIST ==================== -->
+<div class="section" id="section-list">
+  <div class="fbar">
+    <input id="search-q" placeholder="ค้นหาชื่อ / รหัส..." oninput="renderList()">
+    <select id="filter-class" onchange="renderList()"><option value="">ทุกห้อง</option></select>
+    <select id="filter-group" onchange="renderList()">
+      <option value="">ทุกกลุ่ม</option><option>ปกติ</option><option>เฝ้าระวัง</option><option>ต้องช่วยเหลือ</option>
+    </select>
+    <button class="btn btn-ghost btn-sm" onclick="exportCSV()">ส่งออก CSV</button>
+  </div>
+  <div class="card twrap">
+    <table>
+      <thead><tr>
+        <th>ชื่อ-นามสกุล</th><th>ห้อง</th><th>คะแนน</th><th>มาเรียน</th>
+        <th>สาย</th><th>ขาด</th><th>กลุ่ม</th><th>ความต้องการพิเศษ</th><th>ครูที่ปรึกษา</th><th></th>
+      </tr></thead>
+      <tbody id="list-body"></tbody>
+    </table>
+    <div id="list-empty" class="empty" style="display:none">ไม่พบข้อมูล</div>
+  </div>
+</div>
+
+<!-- ==================== TIMELINE ==================== -->
+<div class="section" id="section-timeline">
+  <div class="grid2">
+    <div>
+      <div class="fbar">
+        <select id="tl-student" onchange="renderTimeline()"><option value="">-- เลือกนักเรียน --</option></select>
+        <button class="btn btn-primary btn-sm" onclick="showAddEvent()">+ เพิ่มเหตุการณ์</button>
+      </div>
+      <div class="card" id="tl-card" style="display:none">
+        <div class="card-title" id="tl-name">Timeline</div>
+        <div id="tl-chart-wrap" style="margin-bottom:16px">
+          <canvas id="tl-chart" height="120"></canvas>
+        </div>
+        <div class="tl" id="tl-list"></div>
+      </div>
+      <div id="tl-empty" class="card"><div class="empty">เลือกนักเรียนเพื่อดู Timeline พฤติกรรม</div></div>
+    </div>
+    <div>
+      <div class="card" id="add-event-card" style="display:none">
+        <div class="card-title">เพิ่มเหตุการณ์</div>
+        <label>วันที่</label><input type="date" id="ev-date">
+        <label>ประเภท</label>
+        <select id="ev-type">
+          <option value="info">ทั่วไป / ความดี</option>
+          <option value="warn">เฝ้าระวัง</option>
+          <option value="bad">พฤติกรรมไม่เหมาะสม</option>
+          <option value="ok">พัฒนาการดีขึ้น</option>
+        </select>
+        <label>รายละเอียด</label>
+        <textarea id="ev-detail" placeholder="อธิบายเหตุการณ์ที่เกิดขึ้น"></textarea>
+        <label>บันทึกโดย</label>
+        <input id="ev-by" placeholder="ชื่อผู้บันทึก">
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('add-event-card').style.display='none'">ยกเลิก</button>
+          <button class="btn btn-primary btn-sm" onclick="saveEvent()">บันทึกเหตุการณ์</button>
+        </div>
+        <div id="ev-msg" style="margin-top:6px;text-align:right"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">สรุปเหตุการณ์ล่าสุดทุกคน</div>
+        <div id="tl-all-recent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ANALYZE ==================== -->
+<div class="section" id="section-analyze">
+  <div class="grid4" id="analyze-metrics"></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">การกระจายคะแนนพฤติกรรม</div>
+      <div id="score-dist"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">พฤติกรรมที่พบบ่อย</div>
+      <div id="behavior-dist"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">การกระจายตามกลุ่มครอบครัว</div>
+      <div id="family-dist"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">นักเรียนมีความต้องการพิเศษ</div>
+      <div id="special-dist"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">ข้อเสนอแนะเชิงนโยบาย</div>
+    <div id="policy-suggest"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">นักเรียนกลุ่มเสี่ยงสูง (คะแนน &lt; 40)</div>
+    <div id="high-risk-list"></div>
+  </div>
+</div>
+
+<!-- ==================== CONTACT ==================== -->
+<div class="section" id="section-contact">
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">บันทึกการติดต่อผู้ปกครอง</div>
+      <label>เลือกนักเรียน</label>
+      <select id="c-student"><option value="">-- เลือกนักเรียน --</option></select>
+      <label>วันที่ติดต่อ</label><input type="date" id="c-date">
+      <label>ช่องทาง</label>
+      <select id="c-channel">
+        <option>โทรศัพท์</option><option>LINE</option><option>พบตัวโดยตรง</option><option>หนังสือ</option>
+      </select>
+      <label>ผลการหารือ</label>
+      <select id="c-result">
+        <option>รับทราบและจะดูแล</option><option>นัดพบที่โรงเรียน</option>
+        <option>ไม่รับสาย / ติดต่อไม่ได้</option><option>ปฏิเสธความร่วมมือ</option><option>อื่นๆ</option>
+      </select>
+      <label>สาระสำคัญ</label>
+      <textarea id="c-detail" placeholder="สิ่งที่แจ้ง / ผลการหารือ / ข้อตกลง"></textarea>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="saveContact()">บันทึก</button>
+      </div>
+      <div id="c-msg" style="margin-top:8px;text-align:right"></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title">ประวัติการติดต่อทั้งหมด</div>
+        <div class="fbar">
+          <select id="cf-student" onchange="renderContactLog()"><option value="">ทุกคน</option></select>
+        </div>
+        <div id="contact-log-list"><div class="empty">ยังไม่มีบันทึก</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REPORT ==================== -->
+<div class="section" id="section-report">
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">รายงานรายบุคคล</div>
+      <label>เลือกนักเรียน</label>
+      <select id="rpt-student"><option value="">-- เลือก --</option></select>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn btn-primary" onclick="printStudentReport()">พิมพ์รายงาน</button>
+      </div>
+      <div id="rpt-preview" style="margin-top:16px"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">รายงานสรุปภาพรวมห้องเรียน</div>
+      <label>เลือกห้อง</label>
+      <select id="rpt-class"><option value="">ทุกห้อง</option></select>
+      <label>ภาคเรียน</label>
+      <input id="rpt-term" value="1/2569" style="width:100%">
+      <div class="actions" style="margin-top:12px">
+        <button class="btn btn-primary" onclick="printClassReport()">พิมพ์รายงานห้อง</button>
+      </div>
+      <div id="rpt-class-preview" style="margin-top:16px"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Dashboard ผู้บริหาร – ภาพรวมทุกห้อง</div>
+    <div id="admin-dashboard"></div>
+  </div>
+</div>
+
+<!-- ==================== NOTIFY ==================== -->
+<div class="section" id="section-notify">
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">การแจ้งเตือนอัตโนมัติ</div>
+      <div id="notify-list"><div class="empty">ไม่มีการแจ้งเตือน</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">ตั้งค่าข้อความแจ้ง LINE / SMS</div>
+      <label>เลือกนักเรียน</label>
+      <select id="n-student"><option value="">-- เลือก --</option></select>
+      <label>ประเภทการแจ้ง</label>
+      <select id="n-type">
+        <option value="absent">ขาดเรียน</option>
+        <option value="late">มาสายบ่อย</option>
+        <option value="score">คะแนนต่ำ</option>
+        <option value="behavior">พฤติกรรมไม่เหมาะสม</option>
+        <option value="custom">กำหนดเอง</option>
+      </select>
+      <label>ข้อความ</label>
+      <textarea id="n-msg" rows="4" placeholder="ข้อความที่จะส่งถึงผู้ปกครอง"></textarea>
+      <div class="actions">
+        <button class="btn btn-ghost btn-sm" onclick="genMessage()">สร้างข้อความอัตโนมัติ</button>
+        <button class="btn btn-primary btn-sm" onclick="copyMessage()">คัดลอกข้อความ</button>
+      </div>
+      <div id="n-msg-status" style="margin-top:8px;font-size:12px"></div>
+      <hr class="divider">
+      <div style="font-size:12px;color:#888;line-height:1.6">
+        <strong style="color:#555">วิธีส่งผ่าน LINE:</strong><br>
+        คัดลอกข้อความด้านบน → เปิด LINE → เลือกแชทผู้ปกครอง → วางและส่ง<br>
+        (LINE ID ผู้ปกครองดูได้จากข้อมูลนักเรียน)
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+// ============================================================
+//  GAS CONFIG – แทนที่ YOUR_URL ด้วย Web App URL จาก GAS
+// ============================================================
+const GAS_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+// ============================================================
+
+let students = [], contacts = [], events = [];
+let isOnline = false;
+let syncQueue = []; // เก็บ action ที่ยังไม่ได้ sync (offline buffer)
+
+// ---- UI helpers ----
+function setSyncTag(text, color){
+  const el = document.getElementById('sync-tag');
+  if(el){ el.textContent = text; el.style.background = color||'rgba(255,255,255,0.15)'; }
+}
+function showToast(msg, type){
+  let t = document.getElementById('toast');
+  if(!t){ t=document.createElement('div'); t.id='toast';
+    t.style='position:fixed;bottom:20px;right:20px;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;z-index:9999;transition:opacity .4s;font-family:inherit';
+    document.body.appendChild(t); }
+  t.textContent = msg;
+  t.style.background = type==='err'?'#A32D2D':type==='ok'?'#3B6D11':'#1A3A6B';
+  t.style.color = '#fff'; t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.style.opacity='0', 3000);
+}
+
+// ---- API call ----
+async function api(method, params){
+  if(!GAS_URL || GAS_URL.includes('YOUR_APPS_SCRIPT')){
+    // Offline mode – use localStorage
+    return null;
+  }
+  try {
+    let res;
+    if(method==='GET'){
+      res = await fetch(GAS_URL + '?action=' + params, {redirect:'follow'});
+    } else {
+      res = await fetch(GAS_URL, {
+        method:'POST', redirect:'follow',
+        body: JSON.stringify(params),
+        headers:{'Content-Type':'text/plain'} // GAS requires text/plain for CORS
+      });
+    }
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const data = await res.json();
+    return data;
+  } catch(err){
+    console.warn('API error:', err.message);
+    return null;
+  }
+}
+
+// ---- Load all data from GAS ----
+async function loadStorage(){
+  setSyncTag('กำลังโหลด...', 'rgba(255,200,50,0.3)');
+  
+  // Try GAS first
+  const data = await api('GET', 'getAll');
+  if(data && !data.error){
+    isOnline = true;
+    setSyncTag('ออนไลน์', 'rgba(100,200,100,0.25)');
+    
+    // Map GAS column names → JS object keys
+    students  = (data.students||[]).map(mapStudent);
+    contacts  = (data.contacts||[]).map(mapContact);
+    events    = (data.events||[]).map(mapEvent);
+    bips      = (data.bips||[]).map(mapBip);
+    bipCheckins = (data.bipCi||[]).map(r=>({id:str(r['id']),bid:str(r['รหัสแผน BIP']),date:str(r['วันที่']),result:str(r['ผล']),note:str(r['หมายเหตุ'])}));
+    virtues   = (data.virtues||[]).map(r=>({id:str(r['id']),sid:str(r['รหัสนักเรียน']),sname:str(r['ชื่อนักเรียน']),scls:str(r['ห้อง']),pts:Number(r['แต้ม'])||0,type:str(r['ประเภท']),cat:str(r['หมวด']),note:str(r['หมายเหตุ']),date:str(r['วันที่'])}));
+    charScores = (data.chars||[]).map(r=>({sid:str(r['รหัสนักเรียน']),sname:str(r['ชื่อนักเรียน']),scores:{0:Number(r['รักชาติ'])||0,1:Number(r['ซื่อสัตย์'])||0,2:Number(r['วินัย'])||0,3:Number(r['ใฝ่เรียน'])||0,4:Number(r['พอเพียง'])||0,5:Number(r['มุ่งมั่น'])||0,6:Number(r['รักไทย'])||0,7:Number(r['จิตสาธารณะ'])||0}}));
+    peerPairs = (data.peers||[]).map(r=>({id:str(r['id']),mentorId:str(r['รหัส Mentor']),mentorName:str(r['ชื่อ Mentor']),menteeId:str(r['รหัส Mentee']),menteeName:str(r['ชื่อ Mentee']),menteeCls:str(r['ห้อง Mentee']),goal:str(r['เป้าหมาย']),weeks:Number(r['สัปดาห์'])||4,status:str(r['สถานะ']),created:str(r['วันที่สร้าง'])}));
+    peerCheckins = (data.peerCi||[]).map(r=>({id:str(r['id']),pid:str(r['รหัสคู่']),date:str(r['วันที่']),result:str(r['ผล']),note:str(r['หมายเหตุ'])}));
+    
+    // Checklist
+    const clRows = data.checklist||[];
+    clRows.forEach(r=>{
+      const wk = str(r['สัปดาห์']);
+      if(wk) checklist[wk] = {0:r['รายการ0']==='Y',1:r['รายการ1']==='Y',2:r['รายการ2']==='Y',3:r['รายการ3']==='Y',4:r['รายการ4']==='Y',5:r['รายการ5']==='Y'};
+    });
+
+    // Cache to localStorage as offline backup
+    cacheLocal();
+    showToast('โหลดข้อมูลจาก Google Sheets สำเร็จ', 'ok');
+  } else {
+    // Fallback to localStorage
+    isOnline = false;
+    setSyncTag('ออฟไลน์ (ใช้ข้อมูลในเครื่อง)', 'rgba(255,100,50,0.25)');
+    loadLocal();
+    showToast('ไม่สามารถเชื่อมต่อได้ – ใช้ข้อมูลในเครื่องแทน', 'err');
+  }
+  
+  document.getElementById('count-badge').textContent = students.length;
+  updateNotifCount();
+  renderDashboard();
+}
+
+// ---- Map GAS rows → JS objects ----
+function str(v){ return v===null||v===undefined?'':String(v); }
+function mapStudent(r){
+  let beh = r['พฤติกรรม'];
+  if(typeof beh==='string'){try{beh=JSON.parse(beh);}catch(_){beh=[];}}
+  if(!Array.isArray(beh)) beh=[];
+  return {
+    id:str(r['id']), name:str(r['ชื่อ-นามสกุล']), sid:str(r['รหัส']),
+    cls:str(r['ห้อง']), score:Number(r['คะแนน'])||100,
+    attend:Number(r['มาเรียน%'])||100, late:Number(r['มาสาย'])||0,
+    absent:Number(r['ขาด'])||0, group:str(r['กลุ่ม'])||'ปกติ',
+    behaviors:beh, note:str(r['บันทึก']), goal:str(r['เป้าหมาย']),
+    teacher:str(r['ครูที่ปรึกษา']), parentTel:str(r['โทรผู้ปกครอง']),
+    parentLine:str(r['LINE ผู้ปกครอง']), family:str(r['ครอบครัว']),
+    income:str(r['รายได้']), special:str(r['ความต้องการพิเศษ'])||'ไม่มี',
+    health:str(r['โรคประจำตัว']), health2:str(r['สุขภาพ2']),
+    updated:str(r['วันที่บันทึก'])
+  };
+}
+function mapContact(r){ return {id:str(r['id']),sid:str(r['รหัสนักเรียน']),sname:str(r['ชื่อนักเรียน']),scls:str(r['ห้อง']),date:str(r['วันที่']),channel:str(r['ช่องทาง']),result:str(r['ผลการหารือ']),detail:str(r['สาระสำคัญ'])}; }
+function mapEvent(r){ return {id:str(r['id']),sid:str(r['รหัสนักเรียน']),date:str(r['วันที่']),type:str(r['ประเภท']),detail:str(r['รายละเอียด']),by:str(r['บันทึกโดย'])}; }
+function mapBip(r){
+  let st = r['กลยุทธ์'];
+  if(typeof st==='string'){try{st=JSON.parse(st);}catch(_){st=[];}}
+  if(!Array.isArray(st)) st=[];
+  return {id:str(r['id']),sid:str(r['รหัสนักเรียน']),sname:str(r['ชื่อนักเรียน']),scls:str(r['ห้อง']),target:str(r['พฤติกรรมเป้าหมาย']),cause:str(r['สาเหตุ']),strategies:st,goal4w:str(r['เป้าหมาย4สัปดาห์']),start:str(r['วันที่เริ่ม']),status:str(r['สถานะ'])||'active',created:str(r['วันที่สร้าง'])};
+}
+
+// ---- Unified save function ----
+async function saveStorage(){
+  cacheLocal();
+  // Online sync happens per-action (see saveStudent, saveContact etc.)
+}
+
+// ---- localStorage cache ----
+function cacheLocal(){
+  try{
+    localStorage.setItem('hnw_s',JSON.stringify(students));
+    localStorage.setItem('hnw_c',JSON.stringify(contacts));
+    localStorage.setItem('hnw_ev',JSON.stringify(events));
+    localStorage.setItem('hnw_bips',JSON.stringify(bips));
+    localStorage.setItem('hnw_bipci',JSON.stringify(bipCheckins));
+    localStorage.setItem('hnw_vt',JSON.stringify(virtues));
+    localStorage.setItem('hnw_char',JSON.stringify(charScores));
+    localStorage.setItem('hnw_cl',JSON.stringify(checklist));
+    localStorage.setItem('hnw_peers',JSON.stringify(peerPairs));
+    localStorage.setItem('hnw_pci',JSON.stringify(peerCheckins));
+  }catch(e){}
+}
+function loadLocal(){
+  try{const v=localStorage.getItem('hnw_s');if(v)students=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('hnw_c');if(v)contacts=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('hnw_ev');if(v)events=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('hnw_bips');if(v)bips=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('hnw_bipci');if(v)bipCheckins=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('hnw_vt');if(v)virtues=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('hnw_char');if(v)charScores=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('hnw_cl');if(v)checklist=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('hnw_peers');if(v)peerPairs=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('hnw_pci');if(v)peerCheckins=JSON.parse(v);}catch(e){}
+}
+
+function switchTab(t){
+  const tabs=['dashboard','add','list','timeline','analyze','contact','report','notify','bip','virtue','analytics','peer'];
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',tabs[i]===t));
+  document.querySelectorAll('.section').forEach(el=>el.classList.remove('active'));
+  document.getElementById('section-'+t).classList.add('active');
+  if(t==='dashboard')renderDashboard();
+  if(t==='list'){buildClassFilter();renderList();}
+  if(t==='timeline')renderTimelineTab();
+  if(t==='analyze')renderAnalyze();
+  if(t==='contact')renderContactTab();
+  if(t==='report')renderReport();
+  if(t==='notify')renderNotify();
+  if(t==='bip')renderBipTab();
+  if(t==='virtue')renderVirtueTab();
+  if(t==='analytics')renderAnalyticsTab();
+  if(t==='peer')renderPeerTab();
+}
+
+function gb(g){
+  if(g==='เฝ้าระวัง')return '<span class="badge ba">เฝ้าระวัง</span>';
+  if(g==='ต้องช่วยเหลือ')return '<span class="badge br">ต้องช่วยเหลือ</span>';
+  return '<span class="badge bg">ปกติ</span>';
+}
+function sb(s){
+  let n=parseInt(s);
+  if(n>=81)return `<span class="badge bg">${s}</span>`;
+  if(n>=61)return `<span class="badge bb">${s}</span>`;
+  if(n>=41)return `<span class="badge ba">${s}</span>`;
+  return `<span class="badge br">${s}</span>`;
+}
+function getChecked(){return[...document.querySelectorAll('#behavior-tags input:checked')].map(c=>c.value);}
+
+function clearForm(){
+  ['f-name','f-sid','f-teacher','f-parent-tel','f-parent-line','f-health','f-health2','f-goal','f-note'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-score').value=100;document.getElementById('f-attend').value=100;
+  document.getElementById('f-late').value=0;document.getElementById('f-absent').value=0;
+  document.getElementById('f-class').value='';document.getElementById('f-group').value='ปกติ';
+  document.getElementById('f-family').value='';document.getElementById('f-income').value='';
+  document.getElementById('f-special').value='ไม่มี';
+  document.getElementById('edit-id').value='';
+  document.querySelectorAll('#behavior-tags input').forEach(c=>c.checked=false);
+  document.getElementById('form-title').textContent='บันทึกข้อมูลนักเรียน';
+  document.getElementById('form-msg').textContent='';
+}
+
+function saveStudent(){
+  const name=document.getElementById('f-name').value.trim();
+  const cls=document.getElementById('f-class').value;
+  if(!name||!cls){showMsg('form-msg','กรุณากรอกชื่อและห้องเรียน','err');return;}
+  const editId=document.getElementById('edit-id').value;
+  const score=Math.min(100,Math.max(0,parseInt(document.getElementById('f-score').value)||100));
+  const attend=Math.min(100,Math.max(0,parseInt(document.getElementById('f-attend').value)||100));
+  const late=parseInt(document.getElementById('f-late').value)||0;
+  const absent=parseInt(document.getElementById('f-absent').value)||0;
+  let group=document.getElementById('f-group').value;
+  if(score<20||absent>=10)group='ต้องช่วยเหลือ';
+  else if(score<60||absent>=5||late>=10)group='เฝ้าระวัง';
+  const obj={
+    id:editId||Date.now().toString(),name,
+    sid:document.getElementById('f-sid').value.trim(),
+    cls,score,attend,late,absent,group,
+    behaviors:getChecked(),
+    note:document.getElementById('f-note').value.trim(),
+    teacher:document.getElementById('f-teacher').value.trim(),
+    parentTel:document.getElementById('f-parent-tel').value.trim(),
+    parentLine:document.getElementById('f-parent-line').value.trim(),
+    family:document.getElementById('f-family').value,
+    income:document.getElementById('f-income').value,
+    special:document.getElementById('f-special').value,
+    health:document.getElementById('f-health').value.trim(),
+    health2:document.getElementById('f-health2').value.trim(),
+    goal:document.getElementById('f-goal').value.trim(),
+    updated:new Date().toLocaleDateString('th-TH')
+  };
+  if(editId){const i=students.findIndex(s=>s.id===editId);if(i>-1)students[i]=obj;}else students.push(obj);
+  saveStorage();
+  document.getElementById('count-badge').textContent=students.length;
+  updateNotifCount();
+  showMsg('form-msg','บันทึกสำเร็จ (กำลัง sync...)','ok');
+  clearForm();renderDashboard();
+  if(isOnline){
+    api('POST',{action:'saveStudent',student:obj}).then(r=>{
+      if(r&&r.success){showMsg('form-msg','บันทึกสำเร็จ – sync แล้ว','ok');}
+      else{showToast('บันทึกในเครื่องแล้ว แต่ sync ไม่สำเร็จ','err');}
+    });
+  }
+}
+
+function editStudent(id){
+  const s=students.find(x=>x.id===id);if(!s)return;
+  document.getElementById('edit-id').value=s.id;
+  document.getElementById('f-name').value=s.name;
+  document.getElementById('f-sid').value=s.sid||'';
+  document.getElementById('f-class').value=s.cls;
+  document.getElementById('f-score').value=s.score;
+  document.getElementById('f-attend').value=s.attend;
+  document.getElementById('f-late').value=s.late||0;
+  document.getElementById('f-absent').value=s.absent||0;
+  document.getElementById('f-group').value=s.group;
+  document.getElementById('f-note').value=s.note||'';
+  document.getElementById('f-teacher').value=s.teacher||'';
+  document.getElementById('f-parent-tel').value=s.parentTel||'';
+  document.getElementById('f-parent-line').value=s.parentLine||'';
+  document.getElementById('f-family').value=s.family||'';
+  document.getElementById('f-income').value=s.income||'';
+  document.getElementById('f-special').value=s.special||'ไม่มี';
+  document.getElementById('f-health').value=s.health||'';
+  document.getElementById('f-health2').value=s.health2||'';
+  document.getElementById('f-goal').value=s.goal||'';
+  document.querySelectorAll('#behavior-tags input').forEach(c=>{c.checked=(s.behaviors||[]).includes(c.value);});
+  document.getElementById('form-title').textContent='แก้ไขข้อมูล: '+s.name;
+  switchTab('add');
+}
+
+function deleteStudent(id){
+  if(!confirm('ยืนยันลบข้อมูลนักเรียน?'))return;
+  students=students.filter(s=>s.id!==id);
+  events=events.filter(e=>e.sid!==id);
+  saveStorage();renderList();renderDashboard();
+  document.getElementById('count-badge').textContent=students.length;
+}
+
+function renderList(){
+  const q=(document.getElementById('search-q').value||'').toLowerCase();
+  const fc=document.getElementById('filter-class').value;
+  const fg=document.getElementById('filter-group').value;
+  let list=students.filter(s=>{
+    if(q&&!s.name.toLowerCase().includes(q)&&!(s.sid||'').includes(q))return false;
+    if(fc&&s.cls!==fc)return false;
+    if(fg&&s.group!==fg)return false;
+    return true;
+  });
+  const tb=document.getElementById('list-body');
+  if(!list.length){tb.innerHTML='';document.getElementById('list-empty').style.display='block';return;}
+  document.getElementById('list-empty').style.display='none';
+  tb.innerHTML=list.map(s=>`<tr>
+    <td><strong>${s.name}</strong>${s.sid?`<br><small style="color:#aaa">${s.sid}</small>`:''}</td>
+    <td>${s.cls}</td><td>${sb(s.score)}</td><td>${s.attend}%</td>
+    <td>${s.late||0}</td><td>${s.absent||0}</td><td>${gb(s.group)}</td>
+    <td><span class="tag">${s.special||'ไม่มี'}</span></td>
+    <td style="font-size:12px;color:#888">${s.teacher||'–'}</td>
+    <td style="white-space:nowrap">
+      <button class="btn btn-ghost btn-sm" onclick="editStudent('${s.id}')">แก้ไข</button>
+      <button class="btn btn-danger" onclick="deleteStudent('${s.id}')">ลบ</button>
+    </td>
+  </tr>`).join('');
+}
+
+function buildClassFilter(){
+  const sel=document.getElementById('filter-class');
+  const classes=[...new Set(students.map(s=>s.cls))].sort();
+  const cur=sel.value;
+  sel.innerHTML='<option value="">ทุกห้อง</option>'+classes.map(c=>`<option${c===cur?' selected':''}>${c}</option>`).join('');
+}
+
+// ===== DASHBOARD =====
+function renderDashboard(){
+  document.getElementById('m-total').textContent=students.length;
+  const risk=students.filter(s=>s.group!=='ปกติ').length;
+  document.getElementById('m-risk').textContent=risk;
+  const avg=students.length?Math.round(students.reduce((a,s)=>a+s.score,0)/students.length):0;
+  document.getElementById('m-avg').textContent=students.length?avg:'–';
+  const mo=new Date().getMonth();
+  document.getElementById('m-contact').textContent=contacts.filter(c=>new Date(c.date).getMonth()===mo).length;
+
+  const az=document.getElementById('alerts-zone');az.innerHTML='';
+  if(students.filter(s=>s.group==='ต้องช่วยเหลือ').length)
+    az.innerHTML+=`<div class="alert al-r"><span>!</span>พบนักเรียนกลุ่ม "ต้องช่วยเหลือ" ${students.filter(s=>s.group==='ต้องช่วยเหลือ').length} คน – ควรดำเนินการทันที</div>`;
+  if(students.filter(s=>s.attend<80).length)
+    az.innerHTML+=`<div class="alert al-a"><span>!</span>นักเรียน ${students.filter(s=>s.attend<80).length} คน มาเรียนต่ำกว่า 80%</div>`;
+  if(students.filter(s=>(s.behaviors||[]).includes('ยาเสพติด')).length)
+    az.innerHTML+=`<div class="alert al-r"><span>!</span>พบพฤติกรรมยาเสพติด – แจ้งผู้บริหารทันที</div>`;
+  if(students.filter(s=>(s.behaviors||[]).includes('สุขภาพจิต')).length)
+    az.innerHTML+=`<div class="alert al-a"><span>!</span>พบนักเรียนมีปัญหาสุขภาพจิต ${students.filter(s=>(s.behaviors||[]).includes('สุขภาพจิต')).length} คน – ประสานงานแนะแนว</div>`;
+
+  const colors={ปกติ:'#3B6D11',เฝ้าระวัง:'#854F0B','ต้องช่วยเหลือ':'#A32D2D'};
+  const bg={ปกติ:'#EAF3DE',เฝ้าระวัง:'#FAEEDA','ต้องช่วยเหลือ':'#FCEBEB'};
+  const groups={ปกติ:0,เฝ้าระวัง:0,'ต้องช่วยเหลือ':0};
+  students.forEach(s=>groups[s.group]=(groups[s.group]||0)+1);
+  document.getElementById('group-chart').innerHTML=Object.entries(groups).map(([g,n])=>`
+    <div style="flex:1;min-width:110px;background:${bg[g]};border-radius:10px;padding:14px;text-align:center">
+      <div style="font-size:30px;font-weight:700;color:${colors[g]}">${n}</div>
+      <div style="font-size:12px;color:${colors[g]};margin-top:3px">${g}</div>
+    </div>`).join('');
+
+  const urgent=students.filter(s=>s.group==='ต้องช่วยเหลือ'||s.score<40).slice(0,5);
+  document.getElementById('urgent-list').innerHTML=urgent.length?
+    urgent.map(s=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0">
+      <div><strong style="font-size:13px">${s.name}</strong> <small style="color:#aaa">${s.cls}</small></div>
+      <div style="display:flex;gap:6px;align-items:center">${gb(s.group)}<small style="color:#aaa">${s.score}คะแนน</small>
+        <button class="btn btn-ghost btn-sm" onclick="editStudent('${s.id}')">ดู</button></div>
+    </div>`).join(''):'<div class="empty">ไม่มีนักเรียนเร่งด่วน</div>';
+
+  const bCount={};
+  students.forEach(s=>(s.behaviors||[]).forEach(b=>{bCount[b]=(bCount[b]||0)+1;}));
+  const bSorted=Object.entries(bCount).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const maxB=bSorted.length?bSorted[0][1]:1;
+  document.getElementById('dash-behavior').innerHTML=bSorted.length?
+    bSorted.map(([b,n])=>`<div class="bar-row"><span style="font-size:12px;color:#888;width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b}</span><div class="bar-bg"><div class="bar-fill" style="width:${Math.round(n/maxB*100)}%;background:#2E6DA4"></div></div><span style="font-size:12px;font-weight:700;width:20px">${n}</span></div>`).join('')
+    :'<div class="empty" style="padding:16px">ไม่พบข้อมูล</div>';
+
+  const recent=[...students].sort((a,b)=>b.updated>a.updated?1:-1).slice(0,5);
+  document.getElementById('dash-recent').innerHTML=recent.length?
+    recent.map(s=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f5f5f5;font-size:13px">
+      <span>${s.name} <small style="color:#aaa">${s.cls}</small></span>
+      <small style="color:#aaa">${s.updated||''}</small></div>`).join('')
+    :'<div class="empty" style="padding:16px">ยังไม่มีข้อมูล</div>';
+}
+
+// ===== TIMELINE =====
+function renderTimelineTab(){
+  const sel=document.getElementById('tl-student');
+  sel.innerHTML='<option value="">-- เลือกนักเรียน --</option>'+students.map(s=>`<option value="${s.id}">${s.name} (${s.cls})</option>`).join('');
+  renderAllRecent();
+}
+
+function showAddEvent(){
+  const sid=document.getElementById('tl-student').value;
+  if(!sid){alert('กรุณาเลือกนักเรียนก่อน');return;}
+  const card=document.getElementById('add-event-card');
+  card.style.display='block';
+  if(!document.getElementById('ev-date').value)document.getElementById('ev-date').valueAsDate=new Date();
+}
+
+function saveEvent(){
+  const sid=document.getElementById('tl-student').value;
+  const detail=document.getElementById('ev-detail').value.trim();
+  const date=document.getElementById('ev-date').value;
+  if(!sid||!detail||!date){showMsg('ev-msg','กรุณากรอกข้อมูลให้ครบ','err');return;}
+  const ev={id:Date.now().toString(),sid,date,type:document.getElementById('ev-type').value,detail,by:document.getElementById('ev-by').value.trim()};
+  events.push(ev);
+  saveStorage();
+  if(isOnline) api('POST',{action:'saveEvent',event:ev}).then(r=>{if(!r||!r.success)showToast('sync Timeline ไม่สำเร็จ','err');});
+  document.getElementById('ev-detail').value='';
+  document.getElementById('ev-by').value='';
+  document.getElementById('add-event-card').style.display='none';
+  showMsg('ev-msg','บันทึกสำเร็จ','ok');
+  renderTimeline();renderAllRecent();
+}
+
+function renderTimeline(){
+  const sid=document.getElementById('tl-student').value;
+  if(!sid){document.getElementById('tl-card').style.display='none';document.getElementById('tl-empty').style.display='block';return;}
+  const s=students.find(x=>x.id===sid);
+  if(!s)return;
+  document.getElementById('tl-card').style.display='block';
+  document.getElementById('tl-empty').style.display='none';
+  document.getElementById('tl-name').textContent=`Timeline: ${s.name} (${s.cls})`;
+  const evs=events.filter(e=>e.sid===sid).sort((a,b)=>a.date>b.date?-1:1);
+  const dotClass={ok:'ok',warn:'warn',bad:'bad',info:'info'};
+  document.getElementById('tl-list').innerHTML=evs.length?
+    evs.map(e=>`<div class="tl-item"><div class="tl-dot ${dotClass[e.type]||'info'}"></div>
+      <div class="tl-date">${e.date}${e.by?' · '+e.by:''}</div>
+      <div class="tl-text">${e.detail}</div></div>`).join('')
+    :'<div class="empty" style="padding:20px">ยังไม่มีเหตุการณ์</div>';
+  // Mini score chart (last 6 months mock from score)
+  drawMiniChart(s);
+}
+
+function drawMiniChart(s){
+  const canvas=document.getElementById('tl-chart');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth||400;canvas.height=100;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // generate history from events + current score
+  const evs=events.filter(e=>e.sid===s.id).sort((a,b)=>a.date>b.date?1:-1);
+  const pts=[];
+  const months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const now=new Date();
+  for(let i=5;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const mo=d.getMonth();
+    const badEvs=evs.filter(e=>{const ed=new Date(e.date);return ed.getMonth()===mo&&(e.type==='bad'||e.type==='warn');}).length;
+    const goodEvs=evs.filter(e=>{const ed=new Date(e.date);return ed.getMonth()===mo&&(e.type==='ok'||e.type==='info');}).length;
+    let sc=i===0?s.score:Math.min(100,Math.max(0,s.score+(goodEvs*5)-(badEvs*8)+(i*2)));
+    pts.push({label:months[mo],v:sc});
+  }
+  const W=canvas.width,H=canvas.height,pad=30,gh=H-pad*2;
+  ctx.strokeStyle='#dde3ee';ctx.lineWidth=1;
+  for(let v=0;v<=100;v+=25){const y=pad+gh*(1-v/100);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-10,y);ctx.stroke();ctx.fillStyle='#aaa';ctx.font='10px sans-serif';ctx.fillText(v,2,y+3);}
+  const step=(W-pad-10)/(pts.length-1);
+  ctx.beginPath();ctx.strokeStyle='#2E6DA4';ctx.lineWidth=2;
+  pts.forEach((p,i)=>{const x=pad+i*step,y=pad+gh*(1-p.v/100);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.stroke();
+  pts.forEach((p,i)=>{
+    const x=pad+i*step,y=pad+gh*(1-p.v/100);
+    ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);
+    ctx.fillStyle=p.v>=80?'#639922':p.v>=60?'#378ADD':p.v>=40?'#EF9F27':'#E24B4A';ctx.fill();
+    ctx.fillStyle='#888';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText(p.label,x,H-4);
+  });
+}
+
+function renderAllRecent(){
+  const recent=[...events].sort((a,b)=>a.date>b.date?-1:1).slice(0,10);
+  const dotClass={ok:'bg',warn:'ba',bad:'br',info:'bb'};
+  document.getElementById('tl-all-recent').innerHTML=recent.length?
+    recent.map(e=>{const s=students.find(x=>x.id===e.sid);return`<div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #f5f5f5">
+      <span class="badge ${dotClass[e.type]||'bb'}" style="white-space:nowrap;margin-top:2px">${e.type==='bad'?'ไม่ดี':e.type==='warn'?'เฝ้าระวัง':e.type==='ok'?'ดีขึ้น':'ทั่วไป'}</span>
+      <div><div style="font-size:13px;font-weight:600">${s?s.name:'–'} <small style="color:#aaa">${s?s.cls:''}</small></div>
+      <div style="font-size:12px;color:#666">${e.detail}</div>
+      <div style="font-size:11px;color:#aaa">${e.date}</div></div></div>`}).join('')
+    :'<div class="empty">ยังไม่มีเหตุการณ์</div>';
+}
+
+// ===== ANALYZE =====
+function renderAnalyze(){
+  if(!students.length){document.getElementById('analyze-metrics').innerHTML='<div class="mcard" style="grid-column:1/-1"><div class="mlabel">ยังไม่มีข้อมูล</div></div>';return;}
+  const avg=Math.round(students.reduce((a,s)=>a+s.score,0)/students.length);
+  const avgA=Math.round(students.reduce((a,s)=>a+s.attend,0)/students.length);
+  const risk=students.filter(s=>s.group!=='ปกติ').length;
+  const low=students.filter(s=>s.attend<80).length;
+  document.getElementById('analyze-metrics').innerHTML=`
+    <div class="mcard"><div class="mlabel">คะแนนพฤติกรรมเฉลี่ย</div><div class="mvalue">${avg}</div></div>
+    <div class="mcard"><div class="mlabel">การมาเรียนเฉลี่ย</div><div class="mvalue">${avgA}%</div></div>
+    <div class="mcard"><div class="mlabel">กลุ่มเสี่ยง</div><div class="mvalue" style="color:#E24B4A">${risk}</div></div>
+    <div class="mcard"><div class="mlabel">มาเรียน &lt;80%</div><div class="mvalue" style="color:#BA7517">${low}</div></div>`;
+
+  const ranges=[{l:'81–100',min:81,max:100,c:'#639922'},{l:'61–80',min:61,max:80,c:'#185FA5'},{l:'41–60',min:41,max:60,c:'#BA7517'},{l:'0–40',min:0,max:40,c:'#A32D2D'}];
+  const maxR=Math.max(...ranges.map(r=>students.filter(s=>s.score>=r.min&&s.score<=r.max).length),1);
+  document.getElementById('score-dist').innerHTML=ranges.map(r=>{
+    const n=students.filter(s=>s.score>=r.min&&s.score<=r.max).length;
+    return `<div class="bar-row"><span style="font-size:12px;color:#888;width:55px">${r.l}</span><div class="bar-bg"><div class="bar-fill" style="width:${Math.round(n/maxR*100)}%;background:${r.c}"></div></div><span style="font-size:12px;font-weight:700;width:20px">${n}</span></div>`;
+  }).join('');
+
+  const bCount={};students.forEach(s=>(s.behaviors||[]).forEach(b=>{bCount[b]=(bCount[b]||0)+1;}));
+  const bSorted=Object.entries(bCount).sort((a,b)=>b[1]-a[1]);
+  const maxB=bSorted.length?bSorted[0][1]:1;
+  document.getElementById('behavior-dist').innerHTML=bSorted.length?bSorted.map(([b,n])=>`
+    <div class="bar-row"><span style="font-size:12px;color:#888;width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${b}</span><div class="bar-bg"><div class="bar-fill" style="width:${Math.round(n/maxB*100)}%;background:#2E6DA4"></div></div><span style="font-size:12px;font-weight:700;width:20px">${n}</span></div>`).join('')
+    :'<div class="empty" style="padding:16px">ไม่พบข้อมูล</div>';
+
+  const fCount={};students.forEach(s=>{const f=s.family||'ไม่ระบุ';fCount[f]=(fCount[f]||0)+1;});
+  const fSorted=Object.entries(fCount).sort((a,b)=>b[1]-a[1]);
+  const maxF=fSorted.length?fSorted[0][1]:1;
+  document.getElementById('family-dist').innerHTML=fSorted.map(([f,n])=>`
+    <div class="bar-row"><span style="font-size:12px;color:#888;width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f}</span><div class="bar-bg"><div class="bar-fill" style="width:${Math.round(n/maxF*100)}%;background:#1D9E75"></div></div><span style="font-size:12px;font-weight:700;width:20px">${n}</span></div>`).join('');
+
+  const spCount={};students.forEach(s=>{const sp=s.special||'ไม่มี';spCount[sp]=(spCount[sp]||0)+1;});
+  document.getElementById('special-dist').innerHTML=Object.entries(spCount).map(([sp,n])=>`
+    <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f5;font-size:13px"><span>${sp}</span><span class="badge bb">${n} คน</span></div>`).join('');
+
+  const sg=[];
+  const avg2=Math.round(students.reduce((a,s)=>a+s.score,0)/students.length);
+  if(avg2<70)sg.push({t:'r',m:'คะแนนพฤติกรรมเฉลี่ยต่ำกว่า 70 → เรียกประชุมครูที่ปรึกษาทุกห้องเพื่อวางแผน'});
+  if(avgA<90)sg.push({t:'a',m:'การมาเรียนเฉลี่ยต่ำกว่า 90% → เพิ่มความเข้มงวดในการติดตามการขาดเรียน'});
+  if(bCount['ยาเสพติด']>0)sg.push({t:'r',m:'พบพฤติกรรมยาเสพติด → ดำเนินการตามแผนป้องกันและแจ้งผู้บริหารทันที'});
+  if(bCount['Bullying']>0)sg.push({t:'a',m:'พบการกลั่นแกล้ง → เปิดแผน Anti-Bullying ตามบทที่ 7 คู่มือ'});
+  if(bCount['สุขภาพจิต']>0)sg.push({t:'a',m:`พบปัญหาสุขภาพจิต ${bCount['สุขภาพจิต']} คน → ประสานงานแนะแนวและผู้เชี่ยวชาญ`});
+  const spNeed=students.filter(s=>s.special&&s.special!=='ไม่มี').length;
+  if(spNeed>0)sg.push({t:'b',m:`มีนักเรียนความต้องการพิเศษ ${spNeed} คน → ควรมีแผน IEP รายบุคคล`});
+  if(!sg.length)sg.push({t:'g',m:'สถานการณ์โดยรวมอยู่ในเกณฑ์ดี → ดำเนินการตามแผนปกติ'});
+  const sc={r:'al-r',a:'al-a',g:'al-g',b:'al-b'};
+  document.getElementById('policy-suggest').innerHTML=sg.map(s=>`<div class="alert ${sc[s.t]}">${s.m}</div>`).join('');
+
+  const high=students.filter(s=>s.score<40);
+  document.getElementById('high-risk-list').innerHTML=high.length?`<div class="twrap"><table>
+    <thead><tr><th>ชื่อ</th><th>ห้อง</th><th>คะแนน</th><th>มาเรียน</th><th>พฤติกรรม</th><th></th></tr></thead>
+    <tbody>${high.map(s=>`<tr><td>${s.name}</td><td>${s.cls}</td><td>${sb(s.score)}</td><td>${s.attend}%</td>
+      <td>${(s.behaviors||[]).map(b=>'<span class="tag">'+b+'</span>').join('')}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="editStudent('${s.id}')">แก้ไข</button></td></tr>`).join('')}
+    </tbody></table></div>`:'<div class="empty">ไม่พบนักเรียนกลุ่มเสี่ยงสูง</div>';
+}
+
+// ===== CONTACT =====
+function renderContactTab(){
+  const sel=document.getElementById('c-student');
+  sel.innerHTML='<option value="">-- เลือกนักเรียน --</option>'+students.map(s=>`<option value="${s.id}">${s.name} (${s.cls})</option>`).join('');
+  const cfs=document.getElementById('cf-student');
+  cfs.innerHTML='<option value="">ทุกคน</option>'+students.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+  if(!document.getElementById('c-date').value)document.getElementById('c-date').valueAsDate=new Date();
+  renderContactLog();
+}
+
+function saveContact(){
+  const sid=document.getElementById('c-student').value;
+  const date=document.getElementById('c-date').value;
+  const detail=document.getElementById('c-detail').value.trim();
+  if(!sid||!date||!detail){showMsg('c-msg','กรุณากรอกข้อมูลให้ครบ','err');return;}
+  const s=students.find(x=>x.id===sid);
+  const cont={id:Date.now().toString(),sid,sname:s?s.name:'',scls:s?s.cls:'',date,channel:document.getElementById('c-channel').value,result:document.getElementById('c-result').value,detail};
+  contacts.push(cont);
+  saveStorage();document.getElementById('c-detail').value='';
+  showMsg('c-msg','บันทึกสำเร็จ','ok');renderContactLog();renderDashboard();
+  if(isOnline) api('POST',{action:'saveContact',contact:cont}).then(r=>{if(!r||!r.success)showToast('sync ผู้ปกครองไม่สำเร็จ','err');});
+}
+
+function renderContactLog(){
+  const filterSid=document.getElementById('cf-student').value;
+  let list=contacts.filter(c=>!filterSid||c.sid===filterSid);
+  list=[...list].reverse().slice(0,30);
+  const el=document.getElementById('contact-log-list');
+  el.innerHTML=list.length?list.map(c=>`
+    <div class="clog">
+      <div class="cl-date">${c.date} · ${c.channel} · <strong>${c.sname}</strong> ${c.scls}</div>
+      <div style="font-size:12px;margin-bottom:3px"><span class="badge bb">${c.result||'–'}</span></div>
+      <div class="cl-text">${c.detail}</div>
+    </div>`).join(''):'<div class="empty">ยังไม่มีบันทึก</div>';
+}
+
+// ===== REPORT =====
+function renderReport(){
+  const rptSel=document.getElementById('rpt-student');
+  rptSel.innerHTML='<option value="">-- เลือก --</option>'+students.map(s=>`<option value="${s.id}">${s.name} (${s.cls})</option>`).join('');
+  const clsSel=document.getElementById('rpt-class');
+  const classes=[...new Set(students.map(s=>s.cls))].sort();
+  clsSel.innerHTML='<option value="">ทุกห้อง</option>'+classes.map(c=>`<option>${c}</option>`).join('');
+  renderAdminDashboard();
+}
+
+function printStudentReport(){
+  const sid=document.getElementById('rpt-student').value;
+  if(!sid){alert('กรุณาเลือกนักเรียน');return;}
+  const s=students.find(x=>x.id===sid);if(!s)return;
+  const evs=events.filter(e=>e.sid===sid).sort((a,b)=>a.date>b.date?-1:1);
+  const ctc=contacts.filter(c=>c.sid===sid).sort((a,b)=>a.date>b.date?-1:1);
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <style>body{font-family:'Sarabun',sans-serif;font-size:14px;padding:20px;color:#222}
+  h2{color:#1A3A6B;border-bottom:2px solid #1A3A6B;padding-bottom:6px}
+  h3{color:#2E6DA4;margin-top:16px}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{border:1px solid #ddd;padding:7px;text-align:left;font-size:13px}
+  th{background:#f0f4ff}
+  .badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px}
+  </style></head><body>
+  <h2>รายงานนักเรียนรายบุคคล</h2>
+  <p><strong>โรงเรียนหนองเต่าวิทยา</strong> · ภาคเรียนที่ ${document.getElementById('rpt-term').value} · พิมพ์วันที่ ${new Date().toLocaleDateString('th-TH')}</p>
+  <h3>ข้อมูลทั่วไป</h3>
+  <table><tr><th>ชื่อ-นามสกุล</th><td>${s.name}</td><th>ชั้น/ห้อง</th><td>${s.cls}</td></tr>
+  <tr><th>เลขประจำตัว</th><td>${s.sid||'–'}</td><th>ครูที่ปรึกษา</th><td>${s.teacher||'–'}</td></tr>
+  <tr><th>โทรผู้ปกครอง</th><td>${s.parentTel||'–'}</td><th>LINE ผู้ปกครอง</th><td>${s.parentLine||'–'}</td></tr>
+  <tr><th>สถานะครอบครัว</th><td>${s.family||'ไม่ระบุ'}</td><th>ความต้องการพิเศษ</th><td>${s.special||'ไม่มี'}</td></tr>
+  <tr><th>โรคประจำตัว</th><td colspan="3">${s.health||'–'}</td></tr></table>
+  <h3>ผลการประเมินพฤติกรรม</h3>
+  <table><tr><th>คะแนนพฤติกรรม</th><td>${s.score}/100</td><th>กลุ่ม</th><td>${s.group}</td></tr>
+  <tr><th>การมาเรียน</th><td>${s.attend}%</td><th>มาสาย</th><td>${s.late||0} ครั้ง</td></tr>
+  <tr><th>ขาดเรียน</th><td>${s.absent||0} ครั้ง</td><th>พฤติกรรมที่พบ</th><td>${(s.behaviors||[]).join(', ')||'ไม่มี'}</td></tr></table>
+  <h3>เป้าหมายและแผนพัฒนา</h3><p>${s.goal||'ยังไม่ได้กำหนด'}</p>
+  <h3>บันทึกเพิ่มเติม</h3><p>${s.note||'–'}</p>
+  ${evs.length?`<h3>Timeline เหตุการณ์ (${evs.length} รายการ)</h3><table><tr><th>วันที่</th><th>ประเภท</th><th>รายละเอียด</th><th>บันทึกโดย</th></tr>
+  ${evs.map(e=>`<tr><td>${e.date}</td><td>${e.type==='bad'?'ไม่ดี':e.type==='warn'?'เฝ้าระวัง':e.type==='ok'?'ดีขึ้น':'ทั่วไป'}</td><td>${e.detail}</td><td>${e.by||'–'}</td></tr>`).join('')}
+  </table>`:''}
+  ${ctc.length?`<h3>ประวัติติดต่อผู้ปกครอง (${ctc.length} ครั้ง)</h3><table><tr><th>วันที่</th><th>ช่องทาง</th><th>ผลการหารือ</th><th>สาระสำคัญ</th></tr>
+  ${ctc.map(c=>`<tr><td>${c.date}</td><td>${c.channel}</td><td>${c.result||'–'}</td><td>${c.detail}</td></tr>`).join('')}</table>`:''}
+  <br><p style="font-size:11px;color:#888">ลงชื่อครูที่ปรึกษา .............................. วันที่ ......./......./.........</p>
+  </body></html>`;
+  const w=window.open('','_blank');w.document.write(html);w.document.close();w.print();
+}
+
+function printClassReport(){
+  const cls=document.getElementById('rpt-class').value;
+  const list=cls?students.filter(s=>s.cls===cls):students;
+  if(!list.length){alert('ไม่พบข้อมูลนักเรียน');return;}
+  const avg=Math.round(list.reduce((a,s)=>a+s.score,0)/list.length);
+  const avgA=Math.round(list.reduce((a,s)=>a+s.attend,0)/list.length);
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <style>body{font-family:'Sarabun',sans-serif;font-size:13px;padding:20px}
+  h2{color:#1A3A6B;border-bottom:2px solid #1A3A6B;padding-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{border:1px solid #ddd;padding:6px;text-align:left;font-size:12px}
+  th{background:#f0f4ff}</style></head><body>
+  <h2>รายงานสรุปภาพรวม${cls?'ห้อง '+cls:'ทุกห้อง'}</h2>
+  <p>โรงเรียนหนองเต่าวิทยา · ภาคเรียน ${document.getElementById('rpt-term').value} · พิมพ์ ${new Date().toLocaleDateString('th-TH')}</p>
+  <p>นักเรียน ${list.length} คน | คะแนนเฉลี่ย ${avg} | มาเรียนเฉลี่ย ${avgA}%</p>
+  <table><thead><tr><th>ชื่อ-นามสกุล</th><th>ห้อง</th><th>คะแนน</th><th>มาเรียน%</th><th>สาย</th><th>ขาด</th><th>กลุ่ม</th><th>พฤติกรรม</th><th>ครูที่ปรึกษา</th></tr></thead>
+  <tbody>${list.map(s=>`<tr><td>${s.name}</td><td>${s.cls}</td><td>${s.score}</td><td>${s.attend}%</td><td>${s.late||0}</td><td>${s.absent||0}</td><td>${s.group}</td><td>${(s.behaviors||[]).join(', ')||'–'}</td><td>${s.teacher||'–'}</td></tr>`).join('')}</tbody>
+  </table></body></html>`;
+  const w=window.open('','_blank');w.document.write(html);w.document.close();w.print();
+}
+
+function renderAdminDashboard(){
+  if(!students.length){document.getElementById('admin-dashboard').innerHTML='<div class="empty">ยังไม่มีข้อมูล</div>';return;}
+  const classes=[...new Set(students.map(s=>s.cls))].sort();
+  document.getElementById('admin-dashboard').innerHTML=`<div class="twrap"><table>
+    <thead><tr><th>ห้องเรียน</th><th>จำนวน</th><th>คะแนนเฉลี่ย</th><th>มาเรียนเฉลี่ย</th><th>ปกติ</th><th>เฝ้าระวัง</th><th>ต้องช่วยเหลือ</th><th>สรุป</th></tr></thead>
+    <tbody>${classes.map(cls=>{
+      const list=students.filter(s=>s.cls===cls);
+      const avg=Math.round(list.reduce((a,s)=>a+s.score,0)/list.length);
+      const avgA=Math.round(list.reduce((a,s)=>a+s.attend,0)/list.length);
+      const ok=list.filter(s=>s.group==='ปกติ').length;
+      const warn=list.filter(s=>s.group==='เฝ้าระวัง').length;
+      const help=list.filter(s=>s.group==='ต้องช่วยเหลือ').length;
+      const status=help>0?'<span class="badge br">ต้องดูแล</span>':warn>0?'<span class="badge ba">เฝ้าระวัง</span>':'<span class="badge bg">ปกติ</span>';
+      return`<tr><td><strong>${cls}</strong></td><td>${list.length}</td><td>${sb(avg)}</td><td>${avgA}%</td>
+        <td style="color:#3B6D11">${ok}</td><td style="color:#854F0B">${warn}</td><td style="color:#A32D2D">${help}</td><td>${status}</td></tr>`;
+    }).join('')}</tbody>
+    <tfoot><tr style="background:#f0f4ff"><td><strong>รวม</strong></td>
+      <td>${students.length}</td>
+      <td>${sb(Math.round(students.reduce((a,s)=>a+s.score,0)/students.length))}</td>
+      <td>${Math.round(students.reduce((a,s)=>a+s.attend,0)/students.length)}%</td>
+      <td style="color:#3B6D11">${students.filter(s=>s.group==='ปกติ').length}</td>
+      <td style="color:#854F0B">${students.filter(s=>s.group==='เฝ้าระวัง').length}</td>
+      <td style="color:#A32D2D">${students.filter(s=>s.group==='ต้องช่วยเหลือ').length}</td>
+      <td></td></tr></tfoot>
+  </table></div>`;
+}
+
+// ===== NOTIFY =====
+function renderNotify(){
+  const ns=[];
+  students.forEach(s=>{
+    if(s.absent>=5)ns.push({level:'r',msg:`${s.name} (${s.cls}) ขาดเรียน ${s.absent} ครั้ง`,sid:s.id});
+    if(s.late>=10)ns.push({level:'a',msg:`${s.name} (${s.cls}) มาสาย ${s.late} ครั้ง`,sid:s.id});
+    if(s.score<40)ns.push({level:'r',msg:`${s.name} (${s.cls}) คะแนนพฤติกรรม ${s.score} คะแนน`,sid:s.id});
+    if(s.attend<80)ns.push({level:'a',msg:`${s.name} (${s.cls}) มาเรียน ${s.attend}%`,sid:s.id});
+    if((s.behaviors||[]).includes('ยาเสพติด'))ns.push({level:'r',msg:`${s.name} (${s.cls}) พฤติกรรมยาเสพติด`,sid:s.id});
+    if((s.behaviors||[]).includes('สุขภาพจิต'))ns.push({level:'a',msg:`${s.name} (${s.cls}) สัญญาณสุขภาพจิต`,sid:s.id});
+  });
+  document.getElementById('notify-list').innerHTML=ns.length?
+    ns.map(n=>`<div class="alert al-${n.level}" style="cursor:pointer" onclick="editStudent('${n.sid}')">
+      <span>${n.level==='r'?'!':'⚠'}</span>${n.msg}
+      <span style="margin-left:auto;font-size:11px">คลิกเพื่อดู</span></div>`).join('')
+    :'<div class="alert al-g">ไม่มีการแจ้งเตือน – สถานการณ์ปกติ</div>';
+  document.getElementById('notif-count').textContent=ns.length;
+
+  const nsel=document.getElementById('n-student');
+  nsel.innerHTML='<option value="">-- เลือกนักเรียน --</option>'+students.map(s=>`<option value="${s.id}">${s.name} (${s.cls})</option>`).join('');
+}
+
+function updateNotifCount(){
+  let n=0;
+  students.forEach(s=>{
+    if(s.absent>=5||s.late>=10||s.score<40||s.attend<80)n++;
+    if((s.behaviors||[]).some(b=>['ยาเสพติด','สุขภาพจิต'].includes(b)))n++;
+  });
+  document.getElementById('notif-count').textContent=n;
+}
+
+function genMessage(){
+  const sid=document.getElementById('n-student').value;
+  const type=document.getElementById('n-type').value;
+  if(!sid){alert('กรุณาเลือกนักเรียน');return;}
+  const s=students.find(x=>x.id===sid);if(!s)return;
+  const date=new Date().toLocaleDateString('th-TH');
+  let msg='';
+  if(type==='absent')msg=`เรียน ผู้ปกครองของ${s.name}\nจากการติดตามการมาเรียน พบว่า ${s.name} ขาดเรียนแล้ว ${s.absent||0} ครั้ง ในภาคเรียนนี้ ซึ่งเกินเกณฑ์ที่โรงเรียนกำหนด\nขอความร่วมมือผู้ปกครองช่วยดูแลและติดตามนักเรียนให้มาเรียนอย่างสม่ำเสมอ\nหากมีข้อสงสัยกรุณาติดต่อ ${s.teacher||'ครูที่ปรึกษา'}\nโรงเรียนหนองเต่าวิทยา ${date}`;
+  else if(type==='late')msg=`เรียน ผู้ปกครองของ${s.name}\nพบว่า ${s.name} มาโรงเรียนสาย ${s.late||0} ครั้ง ในภาคเรียนนี้\nขอความกรุณาผู้ปกครองช่วยดูแลให้นักเรียนมาโรงเรียนให้ทันเวลา\nโรงเรียนหนองเต่าวิทยา ${date}`;
+  else if(type==='score')msg=`เรียน ผู้ปกครองของ${s.name}\nในภาคเรียนนี้ ${s.name} มีคะแนนพฤติกรรม ${s.score} คะแนน ซึ่งอยู่ในระดับที่ต้องปรับปรุง\nโรงเรียนขอแจ้งให้ผู้ปกครองทราบและขอความร่วมมือช่วยเหลือนักเรียน\nหากต้องการพบปรึกษา ติดต่อ ${s.teacher||'ครูที่ปรึกษา'}\nโรงเรียนหนองเต่าวิทยา ${date}`;
+  else if(type==='behavior')msg=`เรียน ผู้ปกครองของ${s.name}\nโรงเรียนพบพฤติกรรมที่ต้องติดตาม: ${(s.behaviors||[]).join(', ')}\nขอเชิญผู้ปกครองพบครูที่ปรึกษา ${s.teacher||''} เพื่อหารือแนวทางช่วยเหลือร่วมกัน\nโรงเรียนหนองเต่าวิทยา ${date}`;
+  else msg=`เรียน ผู้ปกครองของ${s.name} (${s.cls})\n[กรอกข้อความที่ต้องการแจ้ง]\nโรงเรียนหนองเต่าวิทยา ${date}`;
+  document.getElementById('n-msg').value=msg;
+}
+
+function copyMessage(){
+  const msg=document.getElementById('n-msg').value;
+  if(!msg){alert('กรุณาสร้างข้อความก่อน');return;}
+  navigator.clipboard.writeText(msg).then(()=>{
+    document.getElementById('n-msg-status').textContent='คัดลอกแล้ว! วางใน LINE ผู้ปกครองได้เลย';
+    document.getElementById('n-msg-status').className='msg-ok';
+    setTimeout(()=>document.getElementById('n-msg-status').textContent='',3000);
+  }).catch(()=>{document.getElementById('n-msg').select();document.execCommand('copy');});
+}
+
+// ===== EXPORT / IMPORT =====
+function exportData(){
+  const data={students,contacts,events,exported:new Date().toISOString(),school:'โรงเรียนหนองเต่าวิทยา',term:'1/2569'};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='ข้อมูลนักเรียน_'+new Date().toLocaleDateString('th-TH').replace(/\//g,'-')+'.json';a.click();
+}
+
+function importData(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(data.students)students=data.students;
+      if(data.contacts)contacts=data.contacts;
+      if(data.events)events=data.events;
+      saveStorage();
+      document.getElementById('count-badge').textContent=students.length;
+      updateNotifCount();renderDashboard();
+      alert('นำเข้าสำเร็จ: '+students.length+' คน');
+    }catch(err){alert('ไฟล์ไม่ถูกต้อง');}
+  };
+  r.readAsText(file);e.target.value='';
+}
+
+function exportCSV(){
+  const headers=['ชื่อ','รหัส','ห้อง','คะแนน','มาเรียน%','มาสาย','ขาด','กลุ่ม','ครอบครัว','ความต้องการพิเศษ','โรคประจำตัว','พฤติกรรม','เป้าหมาย','บันทึก','ครูที่ปรึกษา','โทรผู้ปกครอง'];
+  const rows=students.map(s=>[s.name,s.sid||'',s.cls,s.score,s.attend,s.late||0,s.absent||0,s.group,s.family||'',s.special||'',s.health||'',(s.behaviors||[]).join('|'),s.goal||'',s.note||'',s.teacher||'',s.parentTel||''].map(v=>'"'+String(v).replace(/"/g,'""')+'"'));
+  const csv='\uFEFF'+[headers,...rows].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='นักเรียน_'+new Date().toLocaleDateString('th-TH').replace(/\//g,'-')+'.csv';a.click();
+}
+
+function showMsg(id,msg,type){
+  const el=document.getElementById(id);
+  el.textContent=msg;el.className=type==='ok'?'msg-ok':'msg-err';
+  setTimeout(()=>{el.textContent='';},3000);
+}
+
+// ===== BIP DATA =====
+let bips = [];
+let bipCheckins = [];
+
+function saveBipStorage(){ cacheLocal(); }
+
+function renderBipTab(){
+  const sel=document.getElementById('bip-student');
+  sel.innerHTML='<option value="">-- เลือกนักเรียน --</option>'+students.map(s=>`<option value="${s.id}">${s.name} (${s.cls})</option>`).join('');
+  if(!document.getElementById('bip-start').value)document.getElementById('bip-start').valueAsDate=new Date();
+  renderBipList();
+  renderBipTrackSel();
+}
+
+function clearBip(){
+  document.getElementById('bip-edit-id').value='';
+  document.getElementById('bip-student').value='';
+  document.getElementById('bip-target').value='';
+  document.getElementById('bip-cause').value='';
+  document.getElementById('bip-goal4w').value='';
+  document.querySelectorAll('#bip-strategies input').forEach(c=>c.checked=false);
+}
+
+function saveBip(){
+  const sid=document.getElementById('bip-student').value;
+  const target=document.getElementById('bip-target').value.trim();
+  if(!sid||!target){showMsg('bip-msg','กรุณาเลือกนักเรียนและระบุพฤติกรรมเป้าหมาย','err');return;}
+  const editId=document.getElementById('bip-edit-id').value;
+  const strategies=[...document.querySelectorAll('#bip-strategies input:checked')].map(c=>c.value);
+  const s=students.find(x=>x.id===sid);
+  const obj={id:editId||Date.now().toString(),sid,sname:s?s.name:'',scls:s?s.cls:'',target,cause:document.getElementById('bip-cause').value,strategies,goal4w:document.getElementById('bip-goal4w').value,start:document.getElementById('bip-start').value,status:'active',created:new Date().toLocaleDateString('th-TH')};
+  if(editId){const i=bips.findIndex(b=>b.id===editId);if(i>-1)bips[i]=obj;}else bips.push(obj);
+  saveBipStorage();
+  showMsg('bip-msg','บันทึกแผน BIP สำเร็จ','ok');
+  clearBip();renderBipList();renderBipTrackSel();
+  if(isOnline) api('POST',{action:'saveBip',bip:obj}).then(r=>{if(!r||!r.success)showToast('sync BIP ไม่สำเร็จ','err');});
+}
+
+function renderBipList(){
+  const el=document.getElementById('bip-list');
+  if(!bips.length){el.innerHTML='<div class="empty">ยังไม่มีแผน BIP</div>';return;}
+  const statusColor={active:'bb',done:'bg',cancel:'br'};
+  const statusLabel={active:'ดำเนินการ',done:'สำเร็จ',cancel:'ยกเลิก'};
+  el.innerHTML=bips.map(b=>{
+    const ci=bipCheckins.filter(c=>c.bid===b.id);
+    const lastCi=ci.length?ci[ci.length-1]:null;
+    return`<div style="border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+        <strong style="font-size:13px">${b.sname}</strong>
+        <div style="display:flex;gap:4px">
+          <span class="badge ${statusColor[b.status]||'bb'}">${statusLabel[b.status]||b.status}</span>
+          <button class="btn btn-ghost btn-sm" onclick="completeBip('${b.id}')">สำเร็จ</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:4px">เป้าหมาย: ${b.target}</div>
+      <div style="font-size:12px;color:var(--color-text-secondary)">สาเหตุ: ${b.cause||'–'} | check-in: ${ci.length} ครั้ง</div>
+      ${lastCi?`<div style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px">ล่าสุด: ${lastCi.date} – ${lastCi.note||lastCi.result}</div>`:''}
+    </div>`}).join('');
+}
+
+function completeBip(id){
+  const b=bips.find(x=>x.id===id);if(b)b.status='done';
+  saveBipStorage();renderBipList();
+}
+
+function renderBipTrackSel(){
+  const sel=document.getElementById('bip-track-sel');
+  sel.innerHTML='<option value="">-- เลือกแผน --</option>'+bips.map(b=>`<option value="${b.id}">${b.sname} – ${b.target.substring(0,20)}...</option>`).join('');
+}
+
+function renderBipProgress(){
+  const bid=document.getElementById('bip-track-sel').value;
+  const el=document.getElementById('bip-progress');
+  if(!bid){el.innerHTML='';return;}
+  const ci=bipCheckins.filter(c=>c.bid===bid);
+  const ok=ci.filter(c=>c.result==='ok').length;
+  const partial=ci.filter(c=>c.result==='partial').length;
+  const fail=ci.filter(c=>c.result==='fail').length;
+  const pct=ci.length?Math.round((ok*100+partial*50)/(ci.length*100)*100):0;
+  el.innerHTML=`<div style="font-size:13px;margin-bottom:8px">check-in ทั้งหมด ${ci.length} ครั้ง | ความสำเร็จ ${pct}%</div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <span class="badge bg">ดีขึ้น ${ok}</span>
+      <span class="badge ba">บางส่วน ${partial}</span>
+      <span class="badge br">ยังไม่ดี ${fail}</span>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:6px;height:8px;overflow:hidden">
+      <div style="width:${pct}%;height:8px;background:#639922;border-radius:6px;transition:width .3s"></div>
+    </div>
+    ${ci.slice(-3).reverse().map(c=>`<div style="font-size:11px;color:var(--color-text-secondary);margin-top:6px;border-top:0.5px solid var(--color-border-tertiary);padding-top:4px">${c.date} – ${c.result==='ok'?'ดีขึ้น':c.result==='partial'?'บางส่วน':'ยังไม่ดี'}: ${c.note||''}</div>`).join('')}`;
+}
+
+function saveBipCheckin(){
+  const bid=document.getElementById('bip-track-sel').value;
+  if(!bid){showMsg('bip-checkin-msg','เลือกแผนก่อน','err');return;}
+  const bipCi={id:Date.now().toString(),bid,date:new Date().toLocaleDateString('th-TH'),result:document.getElementById('bip-checkin-result').value,note:document.getElementById('bip-checkin-note').value.trim()};
+  bipCheckins.push(bipCi);
+  saveBipStorage();
+  if(isOnline) api('POST',{action:'saveBipCi',checkin:bipCi}).then(r=>{if(!r||!r.success)showToast('sync BIP check-in ไม่สำเร็จ','err');});
+  document.getElementById('bip-checkin-note').value='';
+  showMsg('bip-checkin-msg','บันทึก check-in แล้ว','ok');
+  renderBipProgress();
+}
+
+// ===== VIRTUE DATA =====
+let virtues = [];
+let charScores = [];
+const CHAR8=['รักชาติ ศาสน์ กษัตริย์','ซื่อสัตย์สุจริต','มีวินัย','ใฝ่เรียนรู้','อยู่อย่างพอเพียง','มุ่งมั่นในการทำงาน','รักความเป็นไทย','มีจิตสาธารณะ'];
+
+function saveVirtueStorage(){ cacheLocal(); }
+
+function renderVirtueTab(){
+  ['vt-student','char-student','radar-student'].forEach(id=>{
+    document.getElementById(id).innerHTML='<option value="">-- เลือกนักเรียน --</option>'+students.map(s=>`<option value="${s.id}">${s.name} (${s.cls})</option>`).join('');
+  });
+  renderVirtueMetrics();renderVirtueBoard();renderCharForm();
+}
+
+function addVirtue(){
+  const sid=document.getElementById('vt-student').value;
+  if(!sid){showMsg('vt-msg','เลือกนักเรียนก่อน','err');return;}
+  const sel=document.getElementById('vt-type');
+  const pts=parseInt(sel.value)||5;
+  const s=students.find(x=>x.id===sid);
+  const vt={id:Date.now().toString(),sid,sname:s?s.name:'',scls:s?s.cls:'',pts,type:sel.options[sel.selectedIndex].text,cat:sel.options[sel.selectedIndex].dataset.cat||'ทั่วไป',note:document.getElementById('vt-note').value.trim(),date:new Date().toLocaleDateString('th-TH')};
+  virtues.push(vt);
+  saveVirtueStorage();
+  if(isOnline) api('POST',{action:'saveVirtue',virtue:vt}).then(r=>{if(!r||!r.success)showToast('sync แต้มไม่สำเร็จ','err');});
+  document.getElementById('vt-note').value='';
+  showMsg('vt-msg',`เพิ่ม +${pts} แต้มสำเร็จ`,'ok');
+  renderVirtueMetrics();renderVirtueBoard();
+}
+
+function getVirtuePoints(sid){return virtues.filter(v=>v.sid===sid).reduce((a,v)=>a+v.pts,0);}
+
+function renderVirtueMetrics(){
+  const el=document.getElementById('virtue-metrics');
+  const total=virtues.reduce((a,v)=>a+v.pts,0);
+  const top=students.map(s=>({s,pts:getVirtuePoints(s.id)})).sort((a,b)=>b.pts-a.pts)[0];
+  const today=new Date().toLocaleDateString('th-TH');
+  const todayPts=virtues.filter(v=>v.date===today).reduce((a,v)=>a+v.pts,0);
+  el.innerHTML=`
+    <div class="mcard"><div class="mlabel">แต้มรวมทั้งหมด</div><div class="mvalue" style="font-size:22px">${total}</div></div>
+    <div class="mcard"><div class="mlabel">ผู้นำตาราง</div><div class="mvalue" style="font-size:16px">${top?top.s.name:'–'}</div><div class="msub">${top?top.pts+' แต้ม':''}</div></div>
+    <div class="mcard"><div class="mlabel">แต้มวันนี้</div><div class="mvalue" style="font-size:22px">${todayPts}</div></div>
+    <div class="mcard"><div class="mlabel">นักเรียนได้แต้ม</div><div class="mvalue" style="font-size:22px">${[...new Set(virtues.map(v=>v.sid))].length}</div><div class="msub">คน</div></div>`;
+}
+
+function renderVirtueBoard(){
+  const el=document.getElementById('virtue-board');
+  const ranked=students.map(s=>({s,pts:getVirtuePoints(s.id)})).sort((a,b)=>b.pts-a.pts).slice(0,10);
+  if(!ranked.length||ranked[0].pts===0){el.innerHTML='<div class="empty">ยังไม่มีแต้ม</div>';return;}
+  const max=ranked[0].pts||1;
+  const medals=['🥇','🥈','🥉'];
+  el.innerHTML=ranked.map((r,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+      <span style="font-size:14px;width:24px;text-align:center">${i<3?medals[i]:`${i+1}.`}</span>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:500">${r.s.name} <small style="color:var(--color-text-secondary)">${r.s.cls}</small></div>
+        <div style="height:5px;background:var(--color-background-secondary);border-radius:3px;margin-top:3px">
+          <div style="width:${Math.round(r.pts/max*100)}%;height:5px;border-radius:3px;background:${i===0?'#EF9F27':i===1?'#B4B2A9':'#F0997B'}"></div>
+        </div>
+      </div>
+      <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">${r.pts}</span>
+    </div>`).join('');
+}
+
+function renderCharForm(){
+  const sid=document.getElementById('char-student').value;
+  const el=document.getElementById('char-form');
+  if(!sid){el.innerHTML='';return;}
+  const existing=charScores.find(c=>c.sid===sid)||{scores:{}};
+  el.innerHTML=CHAR8.map((name,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <span style="font-size:12px;color:var(--color-text-secondary);flex:1;min-width:0">${i+1}. ${name}</span>
+      <select id="char-${i}" style="width:90px;font-size:12px;padding:4px 6px">
+        <option value="3" ${(existing.scores[i]||0)==3?'selected':''}>ดีเยี่ยม (3)</option>
+        <option value="2" ${(existing.scores[i]||0)==2?'selected':''}>ดี (2)</option>
+        <option value="1" ${(existing.scores[i]||0)==1?'selected':''}>ผ่าน (1)</option>
+        <option value="0" ${!existing.scores[i]?'selected':''}>ไม่ผ่าน (0)</option>
+      </select>
+    </div>`).join('');
+}
+
+function saveChar(){
+  const sid=document.getElementById('char-student').value;
+  if(!sid){showMsg('char-msg','เลือกนักเรียนก่อน','err');return;}
+  const scores={};
+  CHAR8.forEach((_,i)=>{scores[i]=parseInt(document.getElementById('char-'+i).value)||0;});
+  const existing=charScores.findIndex(c=>c.sid===sid);
+  const s=students.find(x=>x.id===sid);
+  const obj={sid,sname:s?s.name:'',scores,updated:new Date().toLocaleDateString('th-TH')};
+  if(existing>-1)charScores[existing]=obj;else charScores.push(obj);
+  saveVirtueStorage();
+  if(isOnline) api('POST',{action:'saveChar',char:{sid,sname:s?s.name:'',scores:Object.values(scores)}}).then(r=>{if(!r||!r.success)showToast('sync คุณลักษณะไม่สำเร็จ','err');});
+  showMsg('char-msg','บันทึกการประเมินแล้ว','ok');
+  if(document.getElementById('radar-student').value===sid)renderRadar();
+}
+
+function renderRadar(){
+  const sid=document.getElementById('radar-student').value;
+  const canvas=document.getElementById('radar-chart');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width=canvas.offsetWidth||300;
+  const H=canvas.height=260;
+  ctx.clearRect(0,0,W,H);
+  const existing=charScores.find(c=>c.sid===sid);
+  const scores=existing?CHAR8.map((_,i)=>existing.scores[i]||0):new Array(8).fill(0);
+  const cx=W/2,cy=H/2,r=Math.min(W,H)/2-40;
+  const n=8;
+  const colors=['#EAF3DE','#C0DD97','#639922'];
+  // Grid rings
+  [1,2,3].forEach(ring=>{
+    ctx.beginPath();ctx.strokeStyle=ring===3?'#639922':'#dde3ee';ctx.lineWidth=ring===3?1.5:0.5;
+    for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2-Math.PI/2;const x=cx+r*(ring/3)*Math.cos(a);const y=cy+r*(ring/3)*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.closePath();ctx.stroke();
+  });
+  // Axes
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2-Math.PI/2;
+    ctx.beginPath();ctx.strokeStyle='#dde3ee';ctx.lineWidth=0.5;
+    ctx.moveTo(cx,cy);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));ctx.stroke();
+    // Labels
+    const lx=cx+(r+18)*Math.cos(a);const ly=cy+(r+18)*Math.sin(a);
+    ctx.fillStyle='#888';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    const short=['รักชาติ','ซื่อสัตย์','วินัย','ใฝ่เรียน','พอเพียง','มุ่งมั่น','รักไทย','จิตสาธารณะ'];
+    ctx.fillText(short[i],lx,ly);
+  }
+  // Data polygon
+  ctx.beginPath();ctx.fillStyle='rgba(100,153,34,0.15)';ctx.strokeStyle='#639922';ctx.lineWidth=2;
+  scores.forEach((v,i)=>{const a=(i/n)*Math.PI*2-Math.PI/2;const x=cx+r*(v/3)*Math.cos(a);const y=cy+r*(v/3)*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.closePath();ctx.fill();ctx.stroke();
+  // Dots
+  scores.forEach((v,i)=>{const a=(i/n)*Math.PI*2-Math.PI/2;const x=cx+r*(v/3)*Math.cos(a);const y=cy+r*(v/3)*Math.sin(a);ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle='#639922';ctx.fill();});
+  if(!existing){ctx.fillStyle='#aaa';ctx.font='14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ยังไม่มีข้อมูลการประเมิน',cx,cy);}
+}
+
+// ===== ANALYTICS =====
+let checklist = {};
+let peerPairs = [];
+let peerCheckins = [];
+
+function saveAnalyticsStorage(){ cacheLocal(); }
+
+function calcRiskScore(s){
+  let score=0;
+  if(s.absent>=10)score+=30;else if(s.absent>=5)score+=15;else if(s.absent>=3)score+=8;
+  if(s.late>=10)score+=20;else if(s.late>=5)score+=10;else if(s.late>=3)score+=5;
+  if(s.score<40)score+=25;else if(s.score<60)score+=15;else if(s.score<80)score+=5;
+  if(s.attend<70)score+=15;else if(s.attend<85)score+=8;
+  const seriousBehaviors=['ยาเสพติด','ทะเลาะวิวาท','Bullying','สุขภาพจิต'];
+  (s.behaviors||[]).forEach(b=>{if(seriousBehaviors.includes(b))score+=10;});
+  if(['พ่อแม่แยกกัน','อยู่กับพ่อ/แม่คนเดียว','อยู่คนเดียว'].includes(s.family))score+=10;
+  if(s.special&&s.special!=='ไม่มี')score+=5;
+  return Math.min(100,score);
+}
+
+function getRiskLevel(score){
+  if(score>=60)return{label:'เสี่ยงสูงมาก',cls:'br',color:'#A32D2D'};
+  if(score>=35)return{label:'เสี่ยงสูง',cls:'br',color:'#E24B4A'};
+  if(score>=15)return{label:'เสี่ยงปานกลาง',cls:'ba',color:'#854F0B'};
+  return{label:'เสี่ยงต่ำ',cls:'bg',color:'#3B6D11'};
+}
+
+function renderAnalyticsTab(){
+  renderRiskScores();
+  renderDayPattern();
+  renderWeeklyChecklist();
+  renderCorrelation();
+  renderBeforeAfter();
+}
+
+function renderRiskScores(){
+  const el=document.getElementById('risk-score-list');
+  if(!students.length){el.innerHTML='<div class="empty">ยังไม่มีข้อมูล</div>';return;}
+  const ranked=students.map(s=>({s,score:calcRiskScore(s)})).sort((a,b)=>b.score-a.score);
+  el.innerHTML=`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
+    <thead><tr><th style="padding:8px;border-bottom:2px solid #eee;background:#fafbff;font-size:11px;color:#888">ชื่อ</th><th style="padding:8px;border-bottom:2px solid #eee;background:#fafbff;font-size:11px;color:#888">ห้อง</th><th style="padding:8px;border-bottom:2px solid #eee;background:#fafbff;font-size:11px;color:#888">Risk Score</th><th style="padding:8px;border-bottom:2px solid #eee;background:#fafbff;font-size:11px;color:#888">ระดับ</th><th style="padding:8px;border-bottom:2px solid #eee;background:#fafbff;font-size:11px;color:#888">ปัจจัยหลัก</th><th style="padding:8px;border-bottom:2px solid #eee;background:#fafbff;font-size:11px;color:#888">แผน BIP</th></tr></thead>
+    <tbody>${ranked.map(({s,score})=>{
+      const lv=getRiskLevel(score);
+      const factors=[];
+      if(s.absent>=5)factors.push(`ขาด ${s.absent} ครั้ง`);
+      if(s.late>=5)factors.push(`สาย ${s.late} ครั้ง`);
+      if(s.score<60)factors.push(`คะแนน ${s.score}`);
+      if(s.attend<85)factors.push(`มาเรียน ${s.attend}%`);
+      (s.behaviors||[]).forEach(b=>factors.push(b));
+      const hasBip=bips.some(b=>b.sid===s.id&&b.status==='active');
+      return`<tr style="${score>=35?'background:rgba(252,235,235,0.3)':''}">
+        <td style="padding:8px;border-bottom:1px solid #f5f5f5"><strong>${s.name}</strong></td>
+        <td style="padding:8px;border-bottom:1px solid #f5f5f5">${s.cls}</td>
+        <td style="padding:8px;border-bottom:1px solid #f5f5f5">
+          <div style="display:flex;align-items:center;gap:6px">
+            <div style="width:60px;height:6px;background:#eee;border-radius:3px"><div style="width:${score}%;height:6px;background:${lv.color};border-radius:3px"></div></div>
+            <span style="font-weight:700;color:${lv.color}">${score}</span>
+          </div>
+        </td>
+        <td style="padding:8px;border-bottom:1px solid #f5f5f5"><span class="badge ${lv.cls}">${lv.label}</span></td>
+        <td style="padding:8px;border-bottom:1px solid #f5f5f5;font-size:11px;color:#888">${factors.slice(0,3).join(' · ')||'–'}</td>
+        <td style="padding:8px;border-bottom:1px solid #f5f5f5">${hasBip?'<span class="badge bb">มีแผน</span>':'<button class="btn btn-ghost btn-sm" onclick="switchTab(\'bip\')">สร้างแผน</button>'}</td>
+      </tr>`;
+    }).join('')}</tbody></table></div>`;
+}
+
+function renderDayPattern(){
+  const el=document.getElementById('day-pattern');
+  if(!students.length){el.innerHTML='<div class="empty">ยังไม่มีข้อมูล</div>';return;}
+  const dayNames=['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์'];
+  const evByDay=[0,0,0,0,0];
+  events.forEach(e=>{
+    if(e.type==='bad'||e.type==='warn'){
+      try{const d=new Date(e.date);const day=d.getDay();if(day>=1&&day<=5)evByDay[day-1]++;}catch(_){}
+    }
+  });
+  const maxD=Math.max(...evByDay,1);
+  const avgAbsent=students.length?Math.round(students.reduce((a,s)=>a+s.absent,0)/students.length*10)/10:0;
+  const avgLate=students.length?Math.round(students.reduce((a,s)=>a+s.late,0)/students.length*10)/10:0;
+  el.innerHTML=`<div style="margin-bottom:12px">
+    <div style="display:flex;gap:12px;margin-bottom:10px">
+      <div class="mcard" style="flex:1;padding:10px"><div class="mlabel">ขาดเรียนเฉลี่ย</div><div style="font-size:20px;font-weight:700;color:#E24B4A">${avgAbsent}</div><div class="msub">ครั้ง/คน</div></div>
+      <div class="mcard" style="flex:1;padding:10px"><div class="mlabel">มาสายเฉลี่ย</div><div style="font-size:20px;font-weight:700;color:#BA7517">${avgLate}</div><div class="msub">ครั้ง/คน</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px">เหตุการณ์เชิงลบแยกตามวัน</div>
+    ${dayNames.map((d,i)=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <span style="font-size:12px;color:var(--color-text-secondary);width:40px">${d}</span>
+      <div style="flex:1;height:14px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden">
+        <div style="width:${Math.round(evByDay[i]/maxD*100)}%;height:14px;background:${evByDay[i]===Math.max(...evByDay)?'#E24B4A':'#2E6DA4'};border-radius:4px;display:flex;align-items:center;padding-left:6px">
+          ${evByDay[i]>0?`<span style="font-size:10px;color:#fff">${evByDay[i]}</span>`:''}
+        </div>
+      </div>
+    </div>`).join('')}
+    ${evByDay.every(v=>v===0)?'<div style="font-size:12px;color:var(--color-text-secondary);margin-top:8px">ข้อมูลจาก Timeline – เพิ่มเหตุการณ์เพื่อดูรูปแบบ</div>':''}
+  </div>`;
+}
+
+function renderWeeklyChecklist(){
+  const el=document.getElementById('weekly-checklist');
+  const week=getWeekKey();
+  const done=checklist[week]||{};
+  const items=['ตรวจสอบนักเรียนกลุ่มเสี่ยงทั้งหมด','ติดต่อผู้ปกครองนักเรียนเสี่ยงสูงอย่างน้อย 1 คน','อัปเดต Timeline นักเรียนที่ติดตาม','ตรวจสอบ check-in แผน BIP','บันทึกแต้มความดีประจำสัปดาห์','ส่งรายงานสรุปให้ผู้บริหาร'];
+  const done_count=items.filter((_,i)=>done[i]).length;
+  el.innerHTML=`<div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px">สัปดาห์: ${week} | สำเร็จ ${done_count}/${items.length}</div>
+    <div style="height:4px;background:var(--color-background-secondary);border-radius:2px;margin-bottom:12px"><div style="width:${Math.round(done_count/items.length*100)}%;height:4px;background:#639922;border-radius:2px"></div></div>
+    ${items.map((item,i)=>`<label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;cursor:pointer;font-size:13px">
+      <input type="checkbox" id="cl-${i}" ${done[i]?'checked':''} onchange="toggleChecklist(${i})" style="width:auto;margin-top:2px">
+      <span style="color:${done[i]?'var(--color-text-secondary)':'var(--color-text-primary)'}${done[i]?';text-decoration:line-through':''}">${item}</span>
+    </label>`).join('')}`;
+}
+
+function getWeekKey(){
+  const now=new Date();
+  const start=new Date(now.getFullYear(),0,1);
+  const week=Math.ceil(((now-start)/86400000+start.getDay()+1)/7);
+  return `${now.getFullYear()}-W${week}`;
+}
+
+function toggleChecklist(i){
+  const week=getWeekKey();
+  if(!checklist[week])checklist[week]={};
+  checklist[week][i]=document.getElementById('cl-'+i).checked;
+  saveAnalyticsStorage();
+  renderWeeklyChecklist();
+  if(isOnline){
+    const items=Object.values(checklist[week]||{});
+    api('POST',{action:'saveChecklist',checklist:{week,items,by:'ครูที่ปรึกษา'}});
+  }
+}
+
+function saveChecklist(){showMsg&&alert('บันทึก checklist อัตโนมัติแล้ว');}
+
+function renderCorrelation(){
+  const el=document.getElementById('correlation-view');
+  if(students.length<3){el.innerHTML='<div class="empty" style="padding:20px">ต้องการข้อมูลนักเรียนอย่างน้อย 3 คนเพื่อวิเคราะห์</div>';return;}
+  const groups=[
+    {label:'ครอบครัวสมบูรณ์',filter:s=>s.family==='ครอบครัวสมบูรณ์'},
+    {label:'ครอบครัวไม่สมบูรณ์',filter:s=>['พ่อแม่แยกกัน','อยู่กับพ่อ/แม่คนเดียว','อยู่คนเดียว','อยู่กับปู่ย่า/ตายาย'].includes(s.family)},
+    {label:'ความต้องการพิเศษ',filter:s=>s.special&&s.special!=='ไม่มี'},
+    {label:'ทั่วไป',filter:s=>!s.special||s.special==='ไม่มี'},
+  ];
+  el.innerHTML=groups.map(g=>{
+    const list=students.filter(g.filter);
+    if(!list.length)return'';
+    const avgScore=Math.round(list.reduce((a,s)=>a+s.score,0)/list.length);
+    const avgAbsent=Math.round(list.reduce((a,s)=>a+s.absent,0)/list.length*10)/10;
+    const avgAttend=Math.round(list.reduce((a,s)=>a+s.attend,0)/list.length);
+    return`<div style="border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px;margin-bottom:8px">
+      <div style="font-size:13px;font-weight:500;margin-bottom:6px">${g.label} <span style="font-size:11px;color:var(--color-text-secondary)">(${list.length} คน)</span></div>
+      <div style="display:flex;gap:12px;font-size:12px">
+        <span>คะแนนเฉลี่ย <strong style="color:${avgScore<60?'#E24B4A':'#639922'}">${avgScore}</strong></span>
+        <span>ขาดเฉลี่ย <strong style="color:${avgAbsent>=5?'#E24B4A':'#639922'}">${avgAbsent}</strong> ครั้ง</span>
+        <span>มาเรียน <strong style="color:${avgAttend<85?'#E24B4A':'#639922'}">${avgAttend}%</strong></span>
+      </div>
+    </div>`;
+  }).join('')||'<div class="empty">กรอกข้อมูลครอบครัวและความต้องการพิเศษเพื่อดูผล</div>';
+}
+
+function renderBeforeAfter(){
+  const el=document.getElementById('before-after');
+  if(!bips.length){el.innerHTML='<div class="empty" style="padding:20px">สร้างแผน BIP และบันทึก check-in เพื่อดูรายงาน Before–After</div>';return;}
+  const doneBips=bips.filter(b=>b.status==='done');
+  if(!doneBips.length){el.innerHTML='<div class="empty" style="padding:20px">ยังไม่มีแผนที่ดำเนินการสำเร็จ</div>';return;}
+  el.innerHTML=doneBips.map(b=>{
+    const ci=bipCheckins.filter(c=>c.bid===b.id);
+    const ok=ci.filter(c=>c.result==='ok').length;
+    const pct=ci.length?Math.round(ok/ci.length*100):0;
+    return`<div style="border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:12px;margin-bottom:8px">
+      <div style="font-size:13px;font-weight:500">${b.sname} – ${b.target.substring(0,30)}...</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin:4px 0">check-in ${ci.length} ครั้ง | สำเร็จ ${ok} ครั้ง</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="flex:1;height:8px;background:var(--color-background-secondary);border-radius:4px">
+          <div style="width:${pct}%;height:8px;background:${pct>=70?'#639922':pct>=40?'#EF9F27':'#E24B4A'};border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;font-weight:700;color:${pct>=70?'#3B6D11':pct>=40?'#854F0B':'#A32D2D'}">${pct}%</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== PEER =====
+function renderPeerTab(){
+  const highRisk=students.filter(s=>calcRiskScore(s)>=15).sort((a,b)=>calcRiskScore(b)-calcRiskScore(a));
+  const goodStudents=students.filter(s=>s.score>=80&&s.attend>=90&&(s.behaviors||[]).length===0);
+  document.getElementById('peer-mentor').innerHTML='<option value="">-- เลือก Mentor --</option>'+goodStudents.map(s=>`<option value="${s.id}">${s.name} (${s.cls}) คะแนน ${s.score}</option>`).join('');
+  document.getElementById('peer-mentee').innerHTML='<option value="">-- เลือก Mentee --</option>'+highRisk.map(s=>`<option value="${s.id}">${s.name} (${s.cls}) Risk ${calcRiskScore(s)}</option>`).join('');
+  renderPeerList();
+  renderPeerCheckinPairs();
+}
+
+function savePair(){
+  const mentorId=document.getElementById('peer-mentor').value;
+  const menteeId=document.getElementById('peer-mentee').value;
+  if(!mentorId||!menteeId){showMsg('peer-msg','เลือกทั้ง Mentor และ Mentee','err');return;}
+  if(mentorId===menteeId){showMsg('peer-msg','ต้องเป็นคนละคน','err');return;}
+  const mentor=students.find(s=>s.id===mentorId);
+  const mentee=students.find(s=>s.id===menteeId);
+  const pp={id:Date.now().toString(),mentorId,mentorName:mentor?mentor.name:'',menteeId,menteeName:mentee?mentee.name:'',menteeCls:mentee?mentee.cls:'',goal:document.getElementById('peer-goal').value,weeks:parseInt(document.getElementById('peer-weeks').value)||4,status:'active',created:new Date().toLocaleDateString('th-TH')};
+  peerPairs.push(pp);
+  saveAnalyticsStorage();
+  if(isOnline) api('POST',{action:'savePeer',pair:pp}).then(r=>{if(!r||!r.success)showToast('sync Peer ไม่สำเร็จ','err');});
+  document.getElementById('peer-goal').value='';
+  showMsg('peer-msg','จับคู่สำเร็จ','ok');
+  renderPeerList();renderPeerCheckinPairs();
+}
+
+function renderPeerList(){
+  const el=document.getElementById('peer-list');
+  if(!peerPairs.length){el.innerHTML='<div class="empty">ยังไม่มีคู่ Peer Support</div>';return;}
+  el.innerHTML=peerPairs.map(p=>{
+    const ci=peerCheckins.filter(c=>c.pid===p.id);
+    const ok=ci.filter(c=>c.result==='ok').length;
+    return`<div style="border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-size:13px;font-weight:500">${p.mentorName} <span style="color:var(--color-text-secondary);font-weight:400">ดูแล</span> ${p.menteeName}</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">เป้าหมาย: ${p.goal||'–'} | check-in ${ci.length}/${p.weeks} สัปดาห์</div>
+        </div>
+        <span class="badge ${p.status==='active'?'bb':'bg'}">${p.status==='active'?'ดำเนินการ':'สิ้นสุด'}</span>
+      </div>
+      ${ci.length?`<div style="margin-top:6px;height:4px;background:var(--color-background-secondary);border-radius:2px"><div style="width:${Math.round(ci.length/p.weeks*100)}%;height:4px;background:#185FA5;border-radius:2px"></div></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderPeerCheckinPairs(){
+  const sel=document.getElementById('peer-checkin-pair');
+  sel.innerHTML='<option value="">-- เลือกคู่ --</option>'+peerPairs.filter(p=>p.status==='active').map(p=>`<option value="${p.id}">${p.mentorName} → ${p.menteeName}</option>`).join('');
+  renderPeerCheckinHistory();
+}
+
+function savePeerCheckin(){
+  const pid=document.getElementById('peer-checkin-pair').value;
+  if(!pid){alert('เลือกคู่ก่อน');return;}
+  const pci={id:Date.now().toString(),pid,date:new Date().toLocaleDateString('th-TH'),result:document.getElementById('peer-checkin-result').value,note:document.getElementById('peer-checkin-note').value.trim()};
+  peerCheckins.push(pci);
+  saveAnalyticsStorage();
+  if(isOnline) api('POST',{action:'savePeerCi',checkin:pci}).then(r=>{if(!r||!r.success)showToast('sync Peer check-in ไม่สำเร็จ','err');});
+  document.getElementById('peer-checkin-note').value='';
+  renderPeerCheckinHistory();renderPeerList();
+}
+
+function renderPeerCheckinHistory(){
+  const recent=[...peerCheckins].reverse().slice(0,10);
+  const el=document.getElementById('peer-checkin-history');
+  const resLabel={ok:'ดีมาก',partial:'พอใช้',fail:'ต้องปรับ'};
+  const resCls={ok:'bg',partial:'ba',fail:'br'};
+  el.innerHTML=recent.length?`<div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px">ประวัติ check-in ล่าสุด</div>`+
+    recent.map(c=>{const p=peerPairs.find(x=>x.id===c.pid);return`<div class="clog">
+      <div class="cl-date">${c.date} · ${p?p.mentorName+' → '+p.menteeName:'–'} · <span class="badge ${resCls[c.result]||'bb'}">${resLabel[c.result]||c.result}</span></div>
+      <div class="cl-text">${c.note||'ไม่มีหมายเหตุ'}</div></div>`;}).join('')
+    :'<div class="empty">ยังไม่มีประวัติ</div>';
+}
+
+// ===== INIT =====
+loadStorage();  // async: โหลดจาก GAS หรือ localStorage
+</script>
+<!-- ==================== BIP ==================== -->
+<div class="section" id="section-bip">
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">สร้าง / แก้ไขแผน BIP</div>
+    <input type="hidden" id="bip-edit-id">
+    <label>เลือกนักเรียน *</label>
+    <select id="bip-student"></select>
+    <label>พฤติกรรมเป้าหมายที่ต้องแก้ไข</label>
+    <textarea id="bip-target" placeholder="เช่น ขาดเรียนโดยไม่มีเหตุผลอย่างน้อย 2 ครั้ง/สัปดาห์" rows="2"></textarea>
+    <label>สาเหตุที่แท้จริง (Root Cause)</label>
+    <select id="bip-cause">
+      <option value="">-- เลือกสาเหตุ --</option>
+      <option>ปัญหาครอบครัว / ขาดการสนับสนุน</option>
+      <option>ปัญหาเศรษฐกิจ / ต้องช่วยงานบ้าน</option>
+      <option>ปัญหาการเดินทาง</option>
+      <option>ปัญหาสุขภาพ / เจ็บป่วยบ่อย</option>
+      <option>ปัญหาความสัมพันธ์กับเพื่อน</option>
+      <option>ไม่สนใจเรียน / เบื่อหน่าย</option>
+      <option>ติดอุปกรณ์อิเล็กทรอนิกส์</option>
+      <option>ถูกกลั่นแกล้ง (Bullying)</option>
+      <option>ปัญหาสุขภาพจิต</option>
+      <option>อื่นๆ</option>
+    </select>
+    <label>กลยุทธ์การแทรกแซง</label>
+    <div class="bcheck" id="bip-strategies">
+      <label><input type="checkbox" value="โทรติดตามผู้ปกครองรายสัปดาห์"> โทรผู้ปกครองรายสัปดาห์</label>
+      <label><input type="checkbox" value="นัดพบครูที่ปรึกษาทุกเช้าวันจันทร์"> นัดพบครูทุกเช้าจันทร์</label>
+      <label><input type="checkbox" value="จับคู่ Buddy นักเรียน"> จับคู่ Buddy</label>
+      <label><input type="checkbox" value="ลดภาระการบ้าน"> ลดภาระการบ้าน</label>
+      <label><input type="checkbox" value="ส่งต่อแนะแนว"> ส่งต่อแนะแนว</label>
+      <label><input type="checkbox" value="ขอทุนการศึกษา"> ขอทุนการศึกษา</label>
+      <label><input type="checkbox" value="ประสานสาธารณสุข"> ประสานสาธารณสุข</label>
+      <label><input type="checkbox" value="กิจกรรมเสริมแรงบวก"> กิจกรรมเสริมแรงบวก</label>
+    </div>
+    <label>เป้าหมาย 4 สัปดาห์</label>
+    <input id="bip-goal4w" placeholder="เช่น ขาดเรียนไม่เกิน 1 ครั้ง/สัปดาห์ภายใน 4 สัปดาห์">
+    <label>วันที่เริ่มแผน</label>
+    <input type="date" id="bip-start">
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" onclick="clearBip()">ล้าง</button>
+      <button class="btn btn-primary btn-sm" onclick="saveBip()">บันทึกแผน</button>
+    </div>
+    <div id="bip-msg" style="text-align:right;margin-top:6px"></div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="card-title">แผน BIP ที่ใช้งานอยู่</div>
+      <div id="bip-list"><div class="empty">ยังไม่มีแผน BIP</div></div>
+    </div>
+    <div class="card" style="margin-top:0">
+      <div class="card-title">ติดตามความก้าวหน้า</div>
+      <label>เลือกแผน</label>
+      <select id="bip-track-sel" onchange="renderBipProgress()"></select>
+      <div id="bip-progress" style="margin-top:12px"></div>
+      <div style="margin-top:10px">
+        <label>บันทึก check-in รายสัปดาห์</label>
+        <select id="bip-checkin-result">
+          <option value="ok">ดีขึ้น / ทำตามแผนได้</option>
+          <option value="partial">ทำได้บางส่วน</option>
+          <option value="fail">ยังไม่ดีขึ้น</option>
+        </select>
+        <textarea id="bip-checkin-note" placeholder="บันทึกสิ่งที่เกิดขึ้นสัปดาห์นี้" rows="2" style="margin-top:6px"></textarea>
+        <div class="actions" style="margin-top:8px">
+          <button class="btn btn-primary btn-sm" onclick="saveBipCheckin()">บันทึก check-in</button>
+        </div>
+        <div id="bip-checkin-msg" style="text-align:right;margin-top:6px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== VIRTUE ==================== -->
+<div class="section" id="section-virtue">
+<div class="grid2">
+  <div>
+    <div class="card">
+      <div class="card-title">ระบบสะสมแต้มความดี</div>
+      <div class="grid4" style="margin-bottom:14px" id="virtue-metrics"></div>
+      <label>เลือกนักเรียน</label>
+      <select id="vt-student"></select>
+      <label>ประเภทความดี</label>
+      <select id="vt-type">
+        <option value="5" data-cat="วินัย">มาเรียนตรงเวลาทั้งสัปดาห์ (+5)</option>
+        <option value="3" data-cat="วินัย">แต่งกายถูกระเบียบทั้งสัปดาห์ (+3)</option>
+        <option value="10" data-cat="จิตอาสา">เข้าร่วมกิจกรรมจิตอาสา (+10)</option>
+        <option value="5" data-cat="ความรับผิดชอบ">ส่งงานครบทุกชิ้น (+5)</option>
+        <option value="8" data-cat="คุณธรรม">ช่วยเหลือเพื่อนที่มีปัญหา (+8)</option>
+        <option value="5" data-cat="คุณธรรม">ทำความสะอาดห้องเรียน (+5)</option>
+        <option value="10" data-cat="ความเป็นผู้นำ">เป็นตัวแทนโรงเรียน (+10)</option>
+        <option value="15" data-cat="ความสำเร็จ">ได้รับรางวัล/เกียรติบัตร (+15)</option>
+        <option value="3" data-cat="คุณธรรม">พูดความจริง/ยอมรับความผิด (+3)</option>
+      </select>
+      <label>หมายเหตุ</label>
+      <input id="vt-note" placeholder="รายละเอียดเพิ่มเติม">
+      <div class="actions">
+        <button class="btn btn-primary btn-sm" onclick="addVirtue()">+ เพิ่มแต้ม</button>
+      </div>
+      <div id="vt-msg" style="text-align:right;margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">ประเมินคุณลักษณะ 8 ประการ</div>
+      <label>เลือกนักเรียน</label>
+      <select id="char-student" onchange="renderCharForm()"></select>
+      <div id="char-form" style="margin-top:12px"></div>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn btn-primary btn-sm" onclick="saveChar()">บันทึกการประเมิน</button>
+      </div>
+      <div id="char-msg" style="text-align:right;margin-top:6px"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="card-title">Leaderboard แต้มความดี</div>
+      <div id="virtue-board"></div>
+    </div>
+    <div class="card" style="margin-top:0">
+      <div class="card-title">กราฟคุณลักษณะ 8 ประการ</div>
+      <label>เลือกนักเรียน</label>
+      <select id="radar-student" onchange="renderRadar()"></select>
+      <canvas id="radar-chart" style="margin-top:12px;max-height:260px"></canvas>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== ANALYTICS ==================== -->
+<div class="section" id="section-analytics">
+<div class="card">
+  <div class="card-title">Risk Score รายบุคคล</div>
+  <div id="risk-score-list"></div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">วันที่นักเรียนขาด/สายมากที่สุด</div>
+    <div id="day-pattern"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">สัปดาห์ Checklist ครูที่ปรึกษา</div>
+    <div id="weekly-checklist"></div>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn btn-primary btn-sm" onclick="saveChecklist()">บันทึก checklist</button>
+    </div>
+  </div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">วิเคราะห์ความสัมพันธ์ปัจจัย</div>
+    <div id="correlation-view"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">รายงาน Before–After มาตรการ</div>
+    <div id="before-after"></div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== PEER ==================== -->
+<div class="section" id="section-peer">
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">จับคู่ Peer Support</div>
+    <div class="row">
+      <div>
+        <label>นักเรียนต้นแบบ (Mentor)</label>
+        <select id="peer-mentor"></select>
+      </div>
+      <div>
+        <label>นักเรียนที่ต้องการดูแล (Mentee)</label>
+        <select id="peer-mentee"></select>
+      </div>
+    </div>
+    <label>เป้าหมายการดูแล</label>
+    <input id="peer-goal" placeholder="เช่น ช่วยให้มาเรียนตรงเวลา ไม่ขาดเรียน">
+    <label>ระยะเวลา (สัปดาห์)</label>
+    <input type="number" id="peer-weeks" value="4" min="1" max="20">
+    <div class="actions">
+      <button class="btn btn-primary btn-sm" onclick="savePair()">จับคู่</button>
+    </div>
+    <div id="peer-msg" style="text-align:right;margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">คู่ Peer Support ทั้งหมด</div>
+    <div id="peer-list"><div class="empty">ยังไม่มีคู่ Peer Support</div></div>
+  </div>
+</div>
+<div class="card" style="margin-top:0">
+  <div class="card-title">บันทึก Check-in รายสัปดาห์ (Peer)</div>
+  <div class="row3">
+    <div>
+      <label>เลือกคู่</label>
+      <select id="peer-checkin-pair"></select>
+    </div>
+    <div>
+      <label>ผลการดูแลสัปดาห์นี้</label>
+      <select id="peer-checkin-result">
+        <option value="ok">ดีมาก – ช่วยได้มาก</option>
+        <option value="partial">พอใช้ – ช่วยได้บางส่วน</option>
+        <option value="fail">ต้องปรับปรุง</option>
+      </select>
+    </div>
+    <div>
+      <label>บันทึก</label>
+      <input id="peer-checkin-note" placeholder="สิ่งที่เกิดขึ้น">
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm" onclick="savePeerCheckin()">บันทึก</button>
+  </div>
+  <div id="peer-checkin-history" style="margin-top:14px"></div>
+</div>
+</div>
+
+</body>
+</html>
